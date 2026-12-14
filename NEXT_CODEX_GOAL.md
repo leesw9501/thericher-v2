@@ -7,14 +7,14 @@ attributable KIS Paper entry-to-exit lifecycle through the existing tracked,
 account-owned serial execution path, including exact restart reconciliation.
 A model proposes actions; it is not a second bank writer.
 
-## Current Owned Opportunities
+## Elapsed Owned Opportunities
 
 | Owner | UTC | Scope |
 | --- | --- | --- |
-| H20 original exit and separate readout | Dec1 14:25 / 14:41-14:46 | Reconcile the exact old duty; do not attach it to R6. |
-| R6 Dec3 Data and separate LSTM point | Dec3 21:30 / 21:47 | Produce fresh data and proposal, not financial authority. |
-| R6 entry / owned exit | Dec4 14:31 / Dec9 14:30 | Installed and verified Ready, not runtime admission or evidence of effects. |
-| Nov27 input / Nov30 independent fixed-half forecast | Nov27 18:30 / Nov30 14:12 | Already installed; source-v2 forecast, no replay. |
+| H20 original exit and separate readout | Dec1 14:25 / 14:41-14:46 | No recorded start; protected publication missing. Original duty unresolved. |
+| R6 Dec3 Data and separate LSTM point | Dec3 21:30 / 21:47 | No recorded start or qualified output. |
+| R6 entry / owned exit | Dec4 14:31 / Dec9 14:30 | Entry recorded exit code 22 but no linked startup receipt; exit has no recorded start or linked receipt. Both financial outcomes unknown. |
+| Nov27 input / Nov30 independent fixed-half forecast | Nov27 18:30 / Nov30 14:12 | Nov27 input metadata chain verified; no Nov30 forecast run or seal. |
 
 Use the current sections of HANDOFF.md and RUNBOOK.md for full SOURCE,
 RELEASE, exact Task names, ACL/profile/readback pins, cutoffs and outcome paths.
@@ -26,15 +26,25 @@ by the current exact owner definitions or remain uninstalled package history.
 
 ## Parallel Work Now
 
+- **First action:** Reconcile the original H20 obligation through a separately
+  qualified read-only path: exact identity and positive relevant-writer
+  closure before opening custody. Preserve the original duty if evidence is
+  incomplete. If it establishes an owned residual lot, qualify a fresh exit
+  only for that lot and existing risk scope. No old Task replay. Windows
+  records bracket the missed H20, Dec3 and Dec9 opportunities within shutdown
+  gaps. Confirm the host is available and the registered user signed in
+  before relying on any new dated window.
 - **Execution:** The path-preserving, network-disabled native ledger reader
   passed the watched capture-to-reader smoke and invented entry, exit and
   recovery cases. After the exact owned window bind actual phase/Job and
   retained ownership proofs and capture-time relevant-writer exclusion
   before admitting a read. No custody mutation or recovery-capable `observe()`.
   Use exact input/basis/policy/request/plan/fill bindings and positive relevant
-  writer closure at actual reads. Read the Dec1 H20 publication only after its
-  window and require its independent result digest. For R6 join the original
-  phase/startup and observer evidence after each window. Installed R6 lacks
+  writer closure at actual reads. The Dec1 publication is absent; use the
+  original H20 identity, not R6, for any new reconciliation. R6 code 22 is a
+  broad launcher outcome, not a known failure stage. If preparing a successor,
+  retain a categorical early-stage diagnostic separately from the effect
+  claim; do not alter the spent deployment. Installed R6 lacks
   the successor's retained accepted-stdout witness; RAW-PRODUCER alone is not
   host acceptance. Exact native fills and broker holdings are separate facts.
   If the exit recovers an entry without selling, keep that owned obligation
@@ -42,33 +52,17 @@ by the current exact owner definitions or remain uninstalled package history.
   Use original exact recovery for a pending or aborted request; never replay
   a consumed phase or release a reservation from missing evidence. Verify the
   native risk/observer/owner path at effects, not through metadata alone.
-- **Data:** Preserve the installed Nov27 and Dec3 read-only owners and their
-  exact capture/READY chains. Keep the Dec3 target commitment independent even
-  where one capture also feeds the Dec4 model input. The Dec9 research capture
-  is still unowned: missing it loses both the Dec4 target and Dec10 prefix,
-  leaving at most three of five frozen cohorts. Prefer the already prepared
-  dual-output alternative only if one actual protected writer and independent
-  namespace exclusion qualify before Dec4 14:30 UTC. The original target-only
-  candidate remains uninstalled, not concurrent or a rebind. Nov27 and Dec3
-  use the same limited interactive identity, so reuse their capture code,
-  not a claim of writer exclusion. Stop same-account token repeats. Preserve
-  the frozen target/publication times and embargo. See agents/data.md.
-- **Engine Research:** Keep the fixed five-slot H3 block and predeclared
-  fixed-half model; no replacement, payout tuning or repeat of closed fits.
-  Verify the Nov30 forecast from the existing source-v2 owner after its
-  opportunity. The separate Dec4 research CPU Docker route passed with
-  invented inputs but is not installed. Reuse the Nov30 native owner reader
-  for the exact Dec4 Scheduler instance and process, not the Nov30
-  installation readback as mapped-image origin evidence. Dec4 still needs
-  its own protected release bound to the actual host process and profile,
-  plus the exact Dec3 closed input, network-none/RO mounts and native seal.
-  Do not repeat unchanged origin probes or force an unqualified launch.
-  Do not alter the Dec4 Paper point. Bind later dates and block-end reader
-  separately; target access remains embargoed until Dec28 21:00 UTC and
-  requires independently validated actual final capture closure and exact
-  custody. The same-funded-gross EW and cash comparison
-  charges 25 bp per side; absent is not no signal. At least four admitted
-  cohorts support a descriptive comparison only, not promotion.
+- **Data:** Preserve the verified Nov27 control receipt chain and the Dec3
+  prebind as distinct facts. Do not backfill an elapsed prospective slot.
+  Select fresh dated input only for a qualified consumer, with no second
+  writer, repeated token probe or late retag.
+- **Engine Research:** Preserve the original five-slot H3 block. With no
+  Nov30 or Dec4 sealed forecast and no qualified Dec9 prefix, at most two
+  slots can qualify, below the frozen minimum of four. Do not score or
+  repair the block by substituting dates or opening protected targets.
+  Preserve the Dec28 21:00 UTC earliest release and separate custody rules.
+  Prepare a fresh distinct prebound comparison on future outcomes only;
+  retain same-funded-gross equal weight, cash and 25 bp/side cost reference.
 - **Orchestration:** Keep one owner per write set. Workers own waits and
   cutoffs; continue an independent ready lane. Use Claude CLI selectively
   under GOAL_SCRIPT.md and AGENTS.md. Do not create a new approval or a

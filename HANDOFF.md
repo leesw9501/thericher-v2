@@ -1,10 +1,41 @@
 # TheRicher v2 Handoff
 
-Updated 2026-11-26. Earlier Nov7/9 deployment and research detail below is historical.
+Updated 2026-12-14. Earlier deployment and research detail below is historical.
 Workspace C:/Users/Public/Documents/thericher-v2.
 A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 History/contracts/debits: Git8b1db436/99af01f4 and immutable external APIs.
 This is working memory for the engine/Paper loop, not another evidence registry.
+
+## Dec14 Runtime Readback
+
+- Nov27 captured: the exact `ATTEMPT`, `READY` and `OWNER-CLOSED` metadata
+  chain passed against source `4420f9c6`. Attempt started 18:30:25 UTC; READY
+  and owner closure were retained at 18:31:07 UTC. This is not a payload
+  validation, forecast or Scheduler-origin proof.
+- Nov30 forecast, Dec3 Data and its separate LSTM point have no recorded
+  Scheduler start and no qualified output at their exact paths. Dec3 target
+  prebind matched; no target was read. The untouched five-slot block is below
+  its four-slot minimum even if its two remaining slots qualify.
+- H20 Dec1 exit and readout have no recorded start. Its pinned reader
+  returned `UNKNOWN_MISSING_PUBLICATION_EVIDENCE`. The original SPY duty
+  is unresolved; this supplies no new fill, holdings or accounting fact.
+- R6 entry has a Dec4 14:31 UTC Scheduler start and exit code 22. The pinned
+  startup reader returned `no_linked_receipt` for both phases, and the
+  observer reader returned `unknown`. Dec9 exit has no recorded start.
+  The source maps multiple failures to 22; its current interpreter pin,
+  installed action arguments, source ACL and all 124 member hashes match.
+  These present-day matches do not identify the historical failure stage.
+  No verified submit, fill, observer restoration or budget change.
+- Windows kernel shutdown/start and event-log stop/start records bracket
+  Nov30 11:50 through Dec4 13:16 UTC and Dec7 04:31 through Dec14 13:10 UTC.
+  The unrecorded opportunities fall inside those gaps; records corroborate
+  downtime, not every exact Scheduler decision. Operational Scheduler
+  logging remains disabled. No missed Task was started or reinstalled.
+
+First reconcile H20's original scope under positive relevant-writer closure,
+then act only on an exact owned residual or pending identity if proved.
+R6 cannot stand in for H20 or release F9. Preserve all unknowns and the
+original tenth. See NEXT_CODEX_GOAL.md for the active scope.
 
 ## Nov23 Partial Reset
 

@@ -1,6 +1,6 @@
 # Runbook
 
-Updated 2026-11-26. Company outcome UNFINISHED.
+Updated 2026-12-14. Company outcome UNFINISHED.
 Workspace C:/Users/Public/Documents/thericher-v2.
 A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 Current reality: HANDOFF.md. Authority: AGENTS.md. Historical runnable scopes:
@@ -24,6 +24,14 @@ reconcile. Source/API/closure, not an MD or directory, determines completed work
 Untracked %SystemDrive%/ is unrelated and must not be staged/deleted.
 
 ## Current Recovery And Forward Evaluation
+
+The Nov27 through Dec9 one-shots below have elapsed. Use the Dec14 readback
+in HANDOFF.md for actual statuses; old `Ready` statements describe installation
+only. Never use the old times as permission to retry. Before a new finite
+installation, confirm known host availability and the registered interactive
+session at the future windows. Do not use catch-up to replace an elapsed
+entry or exit. Keep the old H20 identity and reconcile it read-only under
+current writer exclusion; a later exit needs its own qualified dated scope.
 
 Nov9 entry closed in scheduled-owner proof before the financial marker.
 Do not use the missing-marker reader as proof it never launched. Compare

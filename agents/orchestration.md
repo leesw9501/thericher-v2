@@ -1,9 +1,19 @@
 # Orchestration Stateboard (총괄)
 
-Updated Nov26 UTC. A=D:/thericher-v2/model-artifacts; M=D:/market_data.
+Updated Dec14 UTC. A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 Detailed contracts/history/debits: Git8b1db436/99af01f4 and immutable package APIs.
 
 ## Company Reality
+
+Dec14 resumed from the elapsed windows. Data independently verified the Nov27
+READY metadata, not its payload. No qualified Nov30 or Dec3/Dec4 publication.
+Execution verified no linked R6 startup receipts and unknown observer state.
+H20 has no protected result; R6 entry's recorded exit code 22 is not a
+financial result. Host boot/shutdown records and exact readbacks are in
+HANDOFF.md. No frozen window was rerun. Prioritize an exact read-only H20
+reconciliation (not a new order), then a fresh justified date if needed.
+The old H3 block cannot reach its predeclared minimum; no target access or
+substitution. Keep the single unfinished company outcome.
 
 Nov26 throughput review: no new financial writer or independent evaluator
 is ready before the installed owners. At 09:51 UTC the five named H3/Paper
