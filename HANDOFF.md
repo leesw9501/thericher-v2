@@ -67,6 +67,18 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   remain unchanged. Reversal restores the original bytes. No definition was
   registered. Zero Scheduler instances at the check do not prove current
   original-process/descendant/container or shared-writer closure.
+  Accounting capability: the pinned [official KIS workbook](https://apiportal.koreainvestment.com/files/download/apiCollection/API_COLLECTION)
+  marks overseas period profit and settlement-date balance as unsupported
+  for virtual accounts. Its separate Paper order/fill history is supported,
+  but the order-number request filter is not; continue exact local matching
+  of returned records. Public evidence only, no credential or account API:
+  `A/execution/nightly-pending-visit-diagnostic-20261224-v1/PAPER-ACCOUNTING-PUBLIC-CAPABILITY.json`,
+  SHA256 `4cf48991f4b3b5b7b4aa1640d2aa0b2a18433814d9a90f0c496a273481391f2d`.
+  Do not send a real TR ID or its guessed Paper equivalent. Exact gross
+  fill cashflow and explicitly modeled costs remain separate from booked fees,
+  settled cash and net PnL. To close the latter require documented Paper
+  accounting evidence that can be joined to the owned fills; no claim that
+  those two real-only endpoints can supply it.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -128,6 +140,16 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   a correctly indented historical binding passed without a replay or input
   write. Actual launch remains refused and both original data roots are
   unchanged. This does not establish predecessor or collector closure.
+  Uninstalled `technical-r5/SOURCE.json` SHA256
+  `08a769547da2abb73f087fcfbd28ebed33504b4451c753edce260180e96c663a`
+  verified 82 pins. The writer now holds the existing publication lease
+  and verifies the immutable stock manifest plus any accepted-SPY binding
+  before advancing either pointer. Invented interruption before the first
+  pointer retained the original; interruption between pointers left a
+  complete top-level pointer and no refetch on same-date readback. The dated
+  secondary can lag; this is not a transaction over two files. A correct
+  historical indented binding was reused byte-for-byte. Actual entry still
+  refuses before config or runtime I/O; no owner, schedule or data roots changed.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
@@ -246,7 +268,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   or target read was performed.
   The next host binding can reuse the Nov27 Data bootstrap and Nov30 forecast
   owner chain with the Dec9 direct `pythonw` and exact process checks. Use
-  fresh January roots, clocks and manifests. The tracked Jan4 attachment
+  fresh January roots, clocks and manifests. See
+  `A/research/h3-jan5-fixed-half-host-prebind-20270105-v1/JAN5-HOST-PREBIND.json`
+  SHA256 `b3100d67504c4a8169cdcf9712e44e535d8095872ba39a9a111fe4111474f6a7`
+  for the metadata-only Jan5 forecast access list, source/model pins and
+  exact forecast clocks. It contains no runtime authority, placeholder
+  admission or scheduler installation. Bind the actual Jan4 READY/source,
+  session basis and independent owner closure before reading input.
+  The tracked Jan4 attachment
   binds basis and source to its READY and returned result digest. Jan5 now
   joins that digest with a separate exact successful owner closure before
   producing forecast pins. Both production roles require the same pinned H123
