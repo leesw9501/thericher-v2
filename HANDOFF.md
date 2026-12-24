@@ -25,9 +25,11 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   of the old block, not a new comparison. A successor candidate is a fresh
   Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
   models and equal weight at the same funded gross plus cash, 25 bp/side,
-  net growth, sampled drawdown and turnover. Confirm calendar, host and
-  separate capture/evaluation owners, bind a new dated contract and seal
-  forecasts before entry. No prebind, task, fit or target read was performed.
+  net growth, sampled drawdown and turnover. The Dec24 precommit in
+  `agents/engine-research.md` freezes dates, windows, source pins, universe
+  and missing-input behavior. Both calendars and native request shapes
+  checked; exact host/owner and runtime handoff bindings are still pending.
+  No task, fit, forecast or target read was performed.
 
 ## Dec14 Runtime Readback
 

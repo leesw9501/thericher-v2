@@ -7,6 +7,44 @@ No completed fit/forward/evaluation is repeated for GPU occupancy.
 
 ## Current Work
 
+### 2027-01-05 Fixed-Half Forward Precommit
+
+`h3-fixed-half-forward-20270105-v1` is a distinct one-cohort measurement,
+not slot 6, a replacement for the old block or an independent edge claim.
+Freeze the following before any market payload for this cohort is opened:
+
+- Jan4 MODP1 input capture 21:30-21:45 UTC: original ordered `NET25_H3_AXIS`
+  (19 input names, first 17 decision names), same 60-session H123 transform.
+  Data verifies the exchange regular-session open/close basis of MODP1;
+  matching dates alone do not establish that basis or provider finality.
+- Jan5 forecast starts in [14:12, 14:13) UTC and seals before 14:25 UTC.
+  Run one CPU forward each for SELF and OLD60, zero fits, fixed 50:50,
+  strict-positive selection, requested 0.5/17 per selected name. Freeze all
+  seven model/source/FIT pins exactly as selected by `668f1eca`'s
+  `src/thericher_v2/ops/h3_nov30_run.py` and
+  `src/thericher_v2/research/nov30_h3_checkpoint_loader.py`; all seven member
+  hashes matched on Dec24 without importing their source or fitting.
+- Jan5 14:30 UTC regular open to Jan8 14:30 UTC regular open. Separate
+  same-basis MODP1 target capture Jan8 21:30-21:45 UTC. Require Jan5-8 OPEN4
+  and Jan5-7 CLOSE3 for every frozen decision name. Unavailable or inexact
+  marks, unknown basis, crossed source, missing seal or missed window mean
+  unmeasured, not no-signal, and no replacement date. Never shrink the axis
+  to names with complete outcomes. A valid all-nonpositive vector is no-signal.
+- One capture window per role, one forecast and one evaluation after the
+  Jan8 target owner's independent closure and not before 21:45 UTC.
+  No retry, threshold tuning, rerank, or Paper effect. Compare net growth,
+  sampled maximum drawdown, turnover and modeled fees versus 17-name EW at
+  identical funded entry gross and cash, charging 25 bp on each side.
+
+Calendar checked against [Nasdaq](https://www.nasdaq.com/market-activity/stock-market-holiday-schedule)
+and [NYSE](https://www.nyse.com/trade/hours-calendars), and both pinned local
+calendars returned Jan4-8 14:30/21:00 UTC. Both real plan constructors returned
+the expected 19 native queries and 60-session input grid without network I/O.
+This freezes research choices only. No launcher, host/owner admission,
+capture, seal or evaluation exists for this cohort yet. Next bind distinct
+owners and exact handoff digests, then smoke the actual parser-to-replay path
+with invented rows; keep the original frozen dates and target custody intact.
+
 Prospective block critical dependency, Nov26: the Dec9 after-close capture
 can supply slot 2's target and slot 3's inference-only prefix, but neither
 exact Dec9 candidate task is registered. Without it both slots are absent
