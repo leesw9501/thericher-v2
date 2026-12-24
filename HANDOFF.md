@@ -21,6 +21,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   fill and current owned residual remain unknown. Preserve the original duty,
   reservations and shared basis. Do not prepare a sell without positive
   exact original entry/fill/owned-residual linkage under current admission.
+- A fresh read can reuse the `transport-r2/metadata_binding.py` census from
+  `A/execution/current-h20-after-entry-read-worker-preparation-20261031-v1`
+  and `scripts/run_h20_phase_reader_guest.py`. Reuse the current mount
+  classification and five-phase observation logic, not the expired Dec1
+  caller, which requires the missing Dec1 start/return. Bind an actual new
+  caller to the original H20 identity and exclude relevant writers and
+  writable aliases across a stable network-disabled/RO capture. The generic
+  Full17 census is diagnostic only; it cannot admit this capture. No current
+  H20 caller is qualified yet.
 - Data and Engine Research reviewed separate future inputs. Dec21 was part
   of the old block, not a new comparison. A successor candidate is a fresh
   Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
