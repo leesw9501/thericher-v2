@@ -48,6 +48,10 @@ cohort yet. Tracked Jan4 capture closes before 21:40 UTC, with READY before
 21:45; Jan8 capture closes before 21:45 and publication before 21:50.
 The Jan5 seal and Jan8 custody prebind require the same session-basis digest;
 independent forecast and target owner closures are checked before replay.
+The Jan4 owner needs independent basis/finality evidence before its first
+capture. No staged path presently provides it in time. The inert Jan5 host
+cross-check cannot supply it; leave the frozen comparison unmeasured. See
+HANDOFF.md for the evidence and the separate as-observed alternative.
 The joined path passed with invented data, including the original H123
 transform/parser on invented Jan4 pages. Next bind actual protected owners
 and exact source/root/process witnesses. KIS's [official API workbook](https://apiportal.koreainvestment.com/files/download/apiCollection/API_COLLECTION)

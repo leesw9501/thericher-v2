@@ -123,8 +123,12 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   Counts do not prove daily OHLC parity. The Oct16 PG row failed minute-to-
   daily parity despite 390 labels, while GOOGL matched. See
   `A/data/current20-oct16-d1-minute-consistency-20261017-v1/RESULTS.json`.
-  The later same-anchor PG MODP1 capture revised 100 shared OHLC rows; see
-  `A/data/current-kis-daily-adjustment-basis-20261102-v1/MEASURED-WITNESSES.json`.
+  The old/current same-anchor PG MODP1 comparison changed OHLC in 100/100
+  shared rows without changing volume. The separate fresh/current same-anchor
+  PG comparison matched 100/100. This is one revision witness, not a measured
+  distribution of typical revisions or evidence of current-day finality.
+  `A/data/current-kis-daily-adjustment-basis-20261102-v1/MEASURED-WITNESSES.json`
+  SHA256 `535c6f22c1b9cccc5bcaf725bad100c448d9b67f28143c551b7bec0b16a2483c`.
   The still-installed fixed20 owner and its pinned calendar resolve Dec24
   to 210 regular labels and Dec28 to 390; this is planning, not capture.
   The exact Dec23 fixed20 runtime result has no terminal reference. Its
@@ -759,6 +763,22 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   due at 21:50 UTC, too late for Jan4 READY by 21:45 and not the required
   MODP1 prefix. Do not use it as a substitute for scoped Jan4 owner and
   regular-session basis evidence.
+  The Jan4 attachment demands independently qualified basis/finality
+  before config load; deriving it from that same capture is circular.
+  No currently staged source can supply that evidence in the approved
+  window. Keep the frozen cohort unmeasured unless the dependency changes.
+  The inert Jan5 host cross-check
+  `A/research/h3-jan5-protected-host-binding-20270105-v1/host_binding.py`
+  (SHA256 `d6069d33cfef1e4722ab82a2470f7653de2417d513ae702e25b37dfd0ab8f754`)
+  joins proposed native identity, exact read-only mounts and the Jan4 result.
+  The 574-member source bundle matched its pins; two invented checks and
+  16 refusal cases passed. This does not produce a protected launch grant.
+  Claude: conditional for a distinctly named, as-observed future research
+  comparison; not a substitute or Paper input. Require a pre-open seal,
+  compatible payoff basis, and aligned baseline, cash, cost and missingness.
+  No date or deployment for that alternative is assigned.
+  `A/research/h3-jan5-fixed-half-host-prebind-20270105-v1/CLAUDE-OBSERVED-BASIS-20261224.json`
+  SHA256 `466efb1c09a83b2e16601cd7552ed13200a9458206456fdbf2a31b8f0e65ecb2`.
 
 ## Dec14 Runtime Readback
 
