@@ -304,6 +304,20 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   only after binding the live, unchanged lock object and the same Linux
   backend. This is not Windows/Docker interoperability, original owner
   closure, or exclusion of any other collector, bank writer or observer.
+  The observed Windows candidate leaf is `intraday-head/v1/.backfill.lock`,
+  not the cache-root sibling. Its current path and the shared timing root
+  are ordinary; the actual live mount/lock identity remains to be bound.
+  The capture-only native callable
+  `A/data/head-capture-only-callable-20261225-v1/capture_only.py` SHA256
+  `e0fd7db78694ba9dde9e4d496caed890ba3dc8eaa15aa7edac81b20410ed8f0a`
+  accepts an independently held appointment, fresh quarantine root and the
+  existing shared timing root. It uses the one-shot gate for one QQQ and
+  one SPY page and rechecks ownership and deadline immediately before HTTP
+  open. No dotenv fallback, head schedule binding, runtime projection or
+  Paper dispatcher. Ten invented-HTTP cases passed, including refusal when
+  admission changes after pacing. It has no CLI or operational default.
+  Bind the actual held lock and live owner before using it; no install or
+  real capture has occurred.
   Token exclusion does not exclude GETs from an authenticated collector.
   The future 06:40 replacement still needs an effect-time check
   of the actual 06:20 collector return, detached closure and no eligible
