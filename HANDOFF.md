@@ -37,6 +37,20 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   driver); no container referenced it by that name in the current metadata
   sample. Writable aliases or native actors were not ruled out. No custody
   payload was opened and no result changed.
+- Current H20 metadata-only diagnostic:
+  `A/execution/h20-current-admission-probe-20261224-v1/r2/DIAGNOSTIC.json`
+  withheld during source checks. Of 1,091 pinned host members checked,
+  only `C:/Program Files/PowerShell/7/pwsh.exe` differed: installed 7.6.11,
+  valid Microsoft Authenticode signature, SHA256
+  `d654a4b483453f5dde56c8529100387e3996023dce1c4b414156fdc0cc44b734`.
+  The standalone diagnostic changed only that pin in memory; the historical
+  release, task and admission rules are unchanged. `r3/PUBLIC.json` SHA256
+  `d03120cd18cfb3c62fc5ccf17b751d48d8ad4985087347fa874e7b07890c8a97`
+  withheld in the scoped custody-actor classifier, not source validation.
+  Four actors were unclassified; one still matched current birth and command
+  digest at readback. This is not proof of a writer. Qualify actual capability
+  or wait for verified closure and recheck; do not exempt an image name or
+  rerun the expired task. No container creation, private reads or broker calls.
 - Data and Engine Research reviewed separate future inputs. Dec21 was part
   of the old block, not a new comparison. A successor candidate is a fresh
   Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
@@ -52,6 +66,10 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   actual host/owner bindings, independent closure and positive MODP1
   regular-session evidence are still needed. No task, fit, actual forecast
   or target read was performed.
+  The next host binding can reuse the Nov27 Data bootstrap and Nov30 forecast
+  owner chain with the Dec9 direct `pythonw` and exact process checks. Use
+  fresh January roots, clocks and manifests. The Jan4 host must bind the
+  qualified basis to its actual capture and READY before Jan5 can consume it.
 
 ## Dec14 Runtime Readback
 
