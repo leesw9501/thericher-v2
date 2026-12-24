@@ -1,10 +1,33 @@
 # TheRicher v2 Handoff
 
-Updated 2026-12-14. Earlier deployment and research detail below is historical.
+Updated 2026-12-24. Earlier deployment and research detail below is historical.
 Workspace C:/Users/Public/Documents/thericher-v2.
 A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 History/contracts/debits: Git8b1db436/99af01f4 and immutable external APIs.
 This is working memory for the engine/Paper loop, not another evidence registry.
+
+## Dec24 H20 Reconciliation
+
+- The original Nov2 entry stopped at `manual_lineage_unbound` before native
+  control. The original 15:35 UTC reader retained `CONTROL/NO_NATIVE_CONTROL`.
+  The exact public `A/execution/current-h20-reader-parent-completion-20261101-v1/actual-once/RESULT.json`
+  still hashes to `6def447e9bd1c1cee0f6d6caa8af61c50a32dbe8964041b207c34c09a2fdef0c`,
+  matching the historical attestation. The pinned public envelope reader
+  withheld at its result-to-source check; that is not a financial result.
+- Dec1 exit and readout still have no recorded Scheduler start. No project
+  Scheduler instance was reported running and Docker listed only the web
+  service at inspection. Neither observation proves relevant writer closure.
+  No fresh custody or broker holdings read was admitted. Submit, acceptance,
+  fill and current owned residual remain unknown. Preserve the original duty,
+  reservations and shared basis. Do not prepare a sell without positive
+  exact original entry/fill/owned-residual linkage under current admission.
+- Data and Engine Research reviewed separate future inputs. Dec21 was part
+  of the old block, not a new comparison. A successor candidate is a fresh
+  Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
+  models and equal weight at the same funded gross plus cash, 25 bp/side,
+  net growth, sampled drawdown and turnover. Confirm calendar, host and
+  separate capture/evaluation owners, bind a new dated contract and seal
+  forecasts before entry. No prebind, task, fit or target read was performed.
 
 ## Dec14 Runtime Readback
 
