@@ -165,6 +165,16 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   uses the Windows job-memory limit, not kill-on-close, and its metadata
   child can resolve a Docker grandchild by PATH. Preserve positive old
   owner/descendant closure as a separate requirement before migration.
+  Dec24 machine readback: the Dec23 retained fixed20 parent and its visible
+  direct children were absent, not proof of detached-child closure. Fixed20
+  still owns 21:50 UTC; both fixed20 and intraday head allow catch-up, and
+  the head Task limit is 90 minutes. Do not infer exclusion from next-due
+  times. The fixed20 capsule has a cross-OS atomic token-start guard, but
+  its GET pacing uses the shared legacy native lock. Keep relevant-owner
+  checks; disjoint proven nonwriters need not be quiet. No action changed.
+  Claude scope challenge:
+  `A/data/fixed20-terminal-ref-candidate-20261225-r2-v1/CLAUDE-WRITER-SCOPE-20261224.json`
+  SHA256 `b672303d809ac339de28ec8c7e40d59165caf83c22c414670ee27213e67d8841`.
   Separate NAS100+SPY daily owner is source-blocked: its installed
   `A/data/current-native-daily100-spy-context-runtime-preparation-20261029-v1/technical-r1/SOURCE.json`
   SHA256 `61a9e50887aa88a47ee8de6cfd6ed3f4570143e2a53505f632914676347c4011`
