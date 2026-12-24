@@ -353,6 +353,19 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   `A/data/head-calibration-shared-cache-lock-20261225-v1/ACTUAL-MOUNT-ALIAS.json`
   SHA256 `154a5c3905c9081a0506f6eb43f3a75923f12604776806efcffa544ceb983499`.
   Actual existing owner mount, exclusion and effect-time cutoff stay unbound.
+  The source-only observer for the existing Dec24 17:28 UTC slot is
+  `A/data/intraday-head-mount-attestation-20261224-v1/observe.py`
+  SHA256 `783018f8123fe6c8675eae668f2ed013d36f41f456ff4dba7a83959b9c4865bf`.
+  It uses the existing categorical started receipt and brackets read-only
+  Docker mount metadata against exact live owner/endpoint and ordinary
+  Windows lock identity. It refuses outside 17:28:00-17:29:00 UTC; no
+  manual Task, collector launch, guest exec or polling. Source validated,
+  not invoked. Even a match is route configuration plus a prior shape probe,
+  not live guest inode proof, held ownership, or permission to capture.
+  Claude favored the isolated attach protocol with live authority per ACK;
+  keep independent Job and exact daemon-side closure requirements.
+  `A/data/head-calibration-shared-cache-lock-20261225-v1/CLAUDE-DUPLEX-SCOPE-20261224.json`
+  SHA256 `935146c9868f1853fb0e01d4e42cc4d1d72ca000964223c3a58aa34585cd8fbd`.
   The capture-only native callable
   `A/data/head-capture-only-callable-20261225-v1/capture_only.py` SHA256
   `e0fd7db78694ba9dde9e4d496caed890ba3dc8eaa15aa7edac81b20410ed8f0a`

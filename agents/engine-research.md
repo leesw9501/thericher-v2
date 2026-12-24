@@ -28,6 +28,9 @@ Mean excess +58.63 bp; no independent performance claim, retuning or Paper
 promotion. Zero fits or forwards, 1.375 seconds worker wall, owner absent.
 `A/research/oct26-29-rth-m1-top5-nextsession-dev-v1/RESULT.json`,
 SHA256 `f7e0572fa8a78515544c37cb329bcd7d8f0b1eb0a0c3ffebbd0f1bbb482a2aff`.
+On the same frozen notionals/marks, the two top-five cash break-even fees
+are 65.68 and 2.28 bp per side. This is algebra from the closed result,
+not another replay, a provider fee estimate or a change to the 25 bp rule.
 
 ### 2027-01-05 Fixed-Half Forward Precommit
 
