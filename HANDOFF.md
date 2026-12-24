@@ -297,6 +297,17 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   were refused. No installed schedule was altered. The next concrete step
   is pinning the protected caller for this exact route and r7 to the same
   measured root and comparing the actual definitions before paired cutover.
+  `head-host-r1/RESULT.json` SHA256
+  `81ecb071d28ed71a3fd0e96d2ec21c438b9a9afc0887dead4fba4bc1409e9071`
+  records both existing registered definitions, API7 ACLs and action digests.
+  Both are enabled with no reported Scheduler instance; head has four
+  triggers and daily has one, still bound to `technical-r1`. This is not
+  detached-owner closure. Rebind the existing actions, not new tasks.
+  The head scope held and matched the actual protected shared directory;
+  the route also passed on the installed Windows PowerShell executable.
+  The staged host adapter supplies only the market-data app pair after lock
+  acquisition. Its verify mode read no private config. The final protected
+  action/source join and exact relevant writer closure are still needed.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
