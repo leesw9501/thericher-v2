@@ -279,6 +279,21 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   a schedule run ID, not a protected live owner callback or absolute
   deadline. Bind both at the native token effect in a qualified release;
   no implicit admission, manual replay or changed observer coverage.
+  The consumed 15:29 UTC capture has a matched quiet-child return and one
+  matching capture-service lifecycle with the container absent on readback.
+  `ACTUAL-CLOSURE-FACTS.json` in the live observation directory,
+  SHA256 `67339fa8e152297e7d9208d05cd627592164b13151dcd83f0683e59350d973b3`.
+  This does not prove the entire native tree, daemon continuity or bank
+  admission. The linked head action is not capture-only: collection success
+  can enter prospective QQQ preview and the SPY `--execute --cancel-after-submit`
+  profile. Preserve existing exits and dispatch scope. Do not release the
+  calibration as a harmless alias change; validate it in a fresh bounded
+  capture-only owner, with no account credentials, bank mounts or Paper
+  dispatcher and positive exclusion of the original collector. Keep its
+  output out of the existing Paper decision path, but preserve the live
+  shared token/request timing root. Claude's categorical challenge and
+  reversal condition are in `CALIBRATION-REVIEW.json` beside that observation,
+  SHA256 `05c3af9914972baa00793c5350aac0295f059dc1256da977f9a849b72b822f97`.
   Token exclusion does not exclude GETs from an authenticated collector.
   The future 06:40 replacement still needs an effect-time check
   of the actual 06:20 collector return, detached closure and no eligible
