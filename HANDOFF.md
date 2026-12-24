@@ -263,6 +263,22 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   candidate with a short wait for a known due time is under review for the
   next owned opportunity, not deployed. Keep the observer, old defaults,
   shared atomic mark and other owners unchanged.
+  The collector-only component
+  `A/data/head-session-one-shot-token-gate-20261225-v1/head_token_gate.py`
+  (SHA256 `c90f46cb73a6d05662f69d4a2f36cd5ce3f4499375c2e730d401a197f411b49d`)
+  keeps both locks, refuses busy or missing/null timing state, waits at most
+  once for a known due time (requested sleep at most 15 seconds), and permits
+  only one claim attempt across both targets. Native transport tests passed
+  21 invented cases, including admission loss, failed POST with no retry,
+  and bearer reuse on success. The pinned deployed image also passed
+  `linux_lock_smoke.py` SHA256
+  `b7608f0fa65f9c48af0f252b8eb7f47b086658082b67af402cac663e4d75c7ec`
+  on invented state, network-none and RO root, with contention refused,
+  exact three-second wait, one claim and the owned container absent.
+  This is not a deployable collector image. The installed launcher passes
+  a schedule run ID, not a protected live owner callback or absolute
+  deadline. Bind both at the native token effect in a qualified release;
+  no implicit admission, manual replay or changed observer coverage.
   Token exclusion does not exclude GETs from an authenticated collector.
   The future 06:40 replacement still needs an effect-time check
   of the actual 06:20 collector return, detached closure and no eligible
