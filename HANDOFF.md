@@ -287,6 +287,16 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   existing claim refused before config, a direct clean Job path released the
   claim, and a leftover descendant withheld publication/release after Job
   containment. Actual paired definitions and activation are still absent.
+  `head-route-r2/RESULT.json` in the same shared-lease package, SHA256
+  `b47fef678dbc1a903fc5fa73ef7eba8924248b3bb580469ffceca574bb933286`,
+  now connects the staged head schedule's exact `session-capture` arguments
+  to its Compose/Job guard and existing PowerShell terminal parser. A held
+  lease refused before loading even invented Paper app config; metadata
+  checks received no Paper values. An inert native run returned exact scoped
+  output; missing closure, wrong run, empty success and unguarded Compose
+  were refused. No installed schedule was altered. The next concrete step
+  is pinning the protected caller for this exact route and r7 to the same
+  measured root and comparing the actual definitions before paired cutover.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
