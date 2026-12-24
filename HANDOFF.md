@@ -617,6 +617,18 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   producing forecast pins. Both production roles require the same pinned H123
   parser bytes. The native protected launcher and actual basis
   evidence are not installed or claimed by this code.
+  January transport now has a bounded native Docker proof:
+  `A/research/h3-jan5-docker-transport-digest-20261225-v1/once-r2/RESULT.json`,
+  SHA256 `e2e351a828cdde389d1aad763f0ba11de6e904cf81859018abfe4ad7d9045470`.
+  One local pipe event request covered one invented CID from create through
+  destroy; its server birth stayed held. Exit and restart counts were zero,
+  the returned digest matched the exact staged seal, and independent
+  readback found the CID absent. This is local endpoint continuity, not
+  proof of a Linux daemon boot epoch. No Jan4 inputs or models were opened.
+  Reuse this path for the Jan5 host binding instead of repeating the failed
+  direct Windows isolation probe. Actual Jan4 closure, exact RO guest input
+  and model mapping, January-specific seal binding and protected host
+  ownership are still required; no runtime or schedule was installed.
 
 ## Dec14 Runtime Readback
 
