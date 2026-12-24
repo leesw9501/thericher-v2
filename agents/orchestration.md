@@ -5,26 +5,25 @@ Detailed contracts/history/debits: Git8b1db436/99af01f4 and immutable package AP
 
 ## Company Reality
 
-Dec24 ready/owned/due: H20 original custody remains unknown. First choice is a
-current exact read under positive relevant-writer exclusion. Close the
-unclassified actor under the existing proof, or qualify effective write
-denial for that capture; do not infer closure from identity, signature or
-samples. In parallel keep the existing nightly recovery (Dec24 14:50 UTC)
-and the distinct Dec29/30 Data comparison moving. The Dec24 nightly run
-returned 12 pending visits with no new buy/sell/cancel POST starts;
-acknowledgement, linked fills and inventory remain unknown (HANDOFF).
-The first proposed Data visit overlaps the intraday-head 06:20 KST task's allowed run
-window on Dec30, outside the staged Dec29 KST lease pilot. Bind an exact
-caller and positive collector exclusion at both visits; token cooldown
-does not exclude already-authenticated GETs. The existing fixed20 task is
-unchanged. January needs its
-own MODP1 basis and owner evidence; no GPU fit was predeclared. Reversible
-improvement: preserve the native phase/reason in the next nightly diagnostic
-release rather than treat `exact_cycle_advanced` as progress or cut required
-observations. Invented restart parity is now verified; defer cutover without
-held exact owner closure. Data's r6 child join and head's staged lease guard
-passed independently; prepare one paired protected launcher contract, not a
-partial cutover. Exact observations and Claude challenge are in HANDOFF.md.
+Dec24 ready/owned/due:
+
+- Execution: original H20 custody is unknown. The exact previously
+  unclassified host actor was still present around 16:30 UTC. Resume the known
+  read-only path only with positive relevant-writer exclusion; no order
+  replay, replacement exit or reservation release. Dec24 nightly returned
+  12 pending visits with no new order mutation starts. Its diagnostic-only
+  successor still needs exact owner closure, not another restart fixture.
+- Data: the installed head owns 17:28 UTC. Use the pinned observation only
+  in that slot; no polling or replay. The isolated Data attach passed, so
+  do not repeat it or wrap unbound callbacks. New capture needs the actual
+  legacy lock/daemon route and held exclusion through effects, plus exact CID
+  closure. The installed fixed20 recurrence projects onto all three
+  Dec29-31 21:50 UTC marks; that is a trigger projection, not fresh terminal
+  evidence or cutover authority.
+- Engine: keep the fixed20 comparison frozen and Jan5/H3 separate.
+  Neither actual fixed20 terminal and owner evidence nor the Jan4 MODP1
+  basis is available. Do not repeat the two seen DEV cohorts or dispatch a
+  GPU fill-in. Exact evidence and Claude challenges are in HANDOFF.md.
 
 ### Historic Readbacks
 
