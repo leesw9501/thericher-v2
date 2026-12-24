@@ -204,6 +204,24 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   of the actual 06:20 collector return, detached closure and no eligible
   catch-up; unknown means defer without config load, provider call, timing
   reset or replay. The installed daily source does not perform that check.
+  Source review confirmed that terminal readback plus a current census
+  cannot exclude a newly eligible head catch-up. Reuse one protected
+  host-side `FoundationOwner` before either scheduled collector loads config,
+  in addition to each existing cache lease. Do not wrap the launch in its
+  unconditional context-manager cleanup: if detached child closure is
+  unknown, keep the lease. Native invented proof
+  `A/data/shared-collector-lease-native-preflight-20261224-v1/NATIVE-FIXTURE-RESULT.json`
+  SHA256 `49289cf014d3851394534e799da5c7e511ef004c4cf4897ce7018f374411423c`
+  saw an independent contender refuse, normal release without a child,
+  and claim retention after killing an owned fixture holder while its
+  labeled container remained alive. Child closure did not auto-reclaim.
+  Scratch closed; network, custody and provider were not used.
+  Claude verdict in that package, SHA256
+  `26cb0b447041c91235fdc389cba5ccda3f72789902555c5478eeb1fa63d4f8a9`.
+  Neither production action joins this lease yet. Before adoption bind the
+  protected shared root, exact actions, holder PID/birth, launched child and
+  daemon CID/nonce. Keep the two existing cache and timing roots and no
+  age-based recovery.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
