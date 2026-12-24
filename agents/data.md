@@ -7,8 +7,11 @@ The Dec25 00:29 KST installed intraday collector used the expected new
 token-gate image, but terminal recovery rejected both routes with
 `token_request_not_due`. The recorded 00:27:04 KST start was less than
 300 seconds before the run. Do not replay or clear the shared gate. The
-next existing head slot is 02:28 KST; collector-only pacing calibration
-is not installed. NAS100 `technical-r9` binds an
+next existing head slot is 02:28 KST. The separate capture-only calibration
+has a native Linux read-only lock wrapper (HANDOFF.md); it still needs the
+actual mount, host owner and cutoff binding and is not installed. Do not
+adjust the combined head's pacing as if it had no execution branch.
+NAS100 `technical-r9` binds an
 actual native child before resume in an invented attempt; `head-assembly-r2`
 joins capture, guarded callbacks and immutable invocation receipts in an
 inert full run. The common protected root is prepared; neither launcher is

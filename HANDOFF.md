@@ -316,8 +316,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   open. No dotenv fallback, head schedule binding, runtime projection or
   Paper dispatcher. Ten invented-HTTP cases passed, including refusal when
   admission changes after pacing. It has no CLI or operational default.
-  Bind the actual held lock and live owner before using it; no install or
-  real capture has occurred.
+  Its sibling `locked_capture.py` (SHA256
+  `2aba2d9aef564bb3ff9272a5f219307bd09208598cd1a0ce00cd44f0e3955901`)
+  holds the original lock read-only across capture. Fourteen adapter cases
+  passed. A network-disabled run on the pinned head image, with an invented
+  file and explicit `/app/src` import root, refused native contention, held
+  the lock through two capture callbacks, and released it on return. The
+  callbacks were invented; bind the actual host lock to the guest mount on
+  the same backend, and prove live owner exclusion and cutoff before
+  config or HTTP. No install or real capture has occurred.
   Token exclusion does not exclude GETs from an authenticated collector.
   The future 06:40 replacement still needs an effect-time check
   of the actual 06:20 collector return, detached closure and no eligible
