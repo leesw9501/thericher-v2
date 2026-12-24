@@ -59,6 +59,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   and its ten pending categories. There is no runtime authority, deployment
   record or installed action at this path. The historical reader continues
   to use its original immutable profile.
+  `cutover-preflight/ACTION-ONLY-READBACK.json` SHA256
+  `00042be4240608e6fe37de10ff1f1cbcc7f39608e6b4efc55e5a9fedf6e76257`
+  matched the actual registered definition to its frozen rollback and recorded
+  the API7 ACL digest. The offline change replaces exactly one launcher path
+  in the existing action's arguments; four triggers and every other field
+  remain unchanged. Reversal restores the original bytes. No definition was
+  registered. Zero Scheduler instances at the check do not prove current
+  original-process/descendant/container or shared-writer closure.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -102,6 +110,17 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   mode before runtime/config I/O. An isolated invented same-date unclear
   closure and held-lease case did not launch, overwrite or resume. This
   does not discharge either cross-root or accepted-SPY publication issue.
+  Separate uninstalled `technical-r3/SOURCE.json` SHA256
+  `e5574a55c6284507b7660b942ddf2456d2ab1f9f62e255009811fb1f2baf29d4`
+  verified 80 pins and refuses actual activation. Same-date readback now
+  withholds combined success if accepted-SPY context is missing or binds a
+  different stock manifest. Five invented supervisor cases covered absent,
+  stale and wrong-body binding, valid no-API verification, and partial
+  no-retry. No child, provider or replay; input hashes stable and scratch
+  removed. Before activation tighten JSON type/duplicate-key validation and
+  still prove the predecessor and overlapping collector closure. Claude
+  advisory `CLAUDE-SPY-RESTART-VERDICT-20261224.json`, SHA256
+  `34b2d053241f9c3bac7f323549efcc9d299eaad5e19df1a0940b5697b0f47e7d`.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
