@@ -8,6 +8,20 @@ This is working memory for the engine/Paper loop, not another evidence registry.
 
 ## Dec24 Existing Paper And Data Readback
 
+- The Dec24 14:50 UTC nightly Paper opportunity has returned. The existing
+  source-safe reader validated its exact fresh launch to host binding and
+  the exact container's reported absence after cleanup.
+  Launch: `A/execution/nightly-typed-recovery-deployment-20261017-v1/scheduled-launch/20261224T145128276379Z.json`,
+  SHA256 `a84a944f3a527962bd2cb76293701111b45afb16599423be1c4d0bfe90746e88`.
+  Host: `A/execution/current-daily-portfolio-dispatch-v1/20261224T145128267414Z.json`,
+  SHA256 `3ef9e157859ae4aa82a76316c67ea54ea2b09c1cd23fdf187a1303410b7ac938`.
+  All 12 visits returned `pending/exact_cycle_advanced`; 63 GET starts and
+  one token POST, with no new buy, sell or cancel POST starts. Zero daily
+  market GETs. These are request-start counts, not fill or inventory evidence.
+  Prior acknowledgement, owned positions, fees, settlement and net PnL remain
+  unknown. The original shared basis, reservations and exits are unchanged.
+  This validates the dispatch chain, not cryptographic Scheduler origin,
+  relevant shared-bank writer exclusion, or H20 custody.
 - The existing nightly Paper owner's Dec23 14:50 UTC opportunity produced a
   validated source/time-bound launch-to-host receipt, not a Scheduler-exit
   inference. Exact host `A/execution/current-daily-portfolio-dispatch-v1/20261223T145139696050Z.json`
@@ -98,7 +112,7 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   describes transaction exports in general, not support for the virtual
   overseas account. Confirm availability and exact order join before using
   any operator-supplied statement; never ingest a real-account export.
-  The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
+  The now-consumed Dec24 owned opportunity was 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
   after the window. No manual invocation or schedule edit.

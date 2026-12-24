@@ -10,8 +10,10 @@ current exact read under positive relevant-writer exclusion. Close the
 unclassified actor under the existing proof, or qualify effective write
 denial for that capture; do not infer closure from identity, signature or
 samples. In parallel keep the existing nightly recovery (Dec24 14:50 UTC)
-and the distinct Dec29/30 Data comparison moving. The first proposed Data
-visit overlaps the registered intraday-head 06:20 KST task's allowed run
+and the distinct Dec29/30 Data comparison moving. The Dec24 nightly run
+returned 12 pending visits with no new buy/sell/cancel POST starts;
+acknowledgement, linked fills and inventory remain unknown (HANDOFF).
+The first proposed Data visit overlaps the intraday-head 06:20 KST task's allowed run
 window on Dec30, outside the staged Dec29 KST lease pilot. Bind an exact
 caller and positive collector exclusion at both visits; token cooldown
 does not exclude already-authenticated GETs. The existing fixed20 task is
