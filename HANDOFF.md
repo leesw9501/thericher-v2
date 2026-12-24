@@ -484,6 +484,12 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   fresh exact quiet launcher and actual shared collector exclusion during the
   prebound windows, including detached workers. A Ready state or a token
   cooldown alone cannot establish that exclusion.
+  The first visit overlaps the Dec30 06:20 KST head slot, not the staged
+  Dec29 KST shared-lease pilot. The installed head's issuance gate does not
+  exclude GETs from a client already holding a token. Do not reuse the pilot
+  or the Dec29 21:50 UTC minute owner's authority for either daily visit.
+  Without an exact caller and positive collector exclusion through native
+  release at both fixed visits, leave the comparison unmeasured.
 
 ## Dec24 H20 Reconciliation
 
@@ -498,7 +504,9 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   `ac733e04446057f0e9a0558e1431e2be2971acd70298ef9a99fd0f54c9fcf8ae`
   matched none of the retained parent source manifests in the three
   original reader roots. Do not substitute the current manifest for those
-  bytes. The historical attempt, acceptance, fill, inventory and terminal
+  bytes. An expanded exact-digest check of 11 public manifest candidates
+  across eight H20 roots also found no match. The historical attempt,
+  acceptance, fill, inventory and terminal
   fields remain unknown; this read did not open custody.
 - Dec1 exit and readout still have no recorded Scheduler start. No project
   Scheduler instance was reported running and Docker listed only the web

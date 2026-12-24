@@ -12,8 +12,10 @@ denial for that capture; do not infer closure from identity, signature or
 samples. In parallel keep the existing nightly recovery (Dec24 14:50 UTC)
 and the distinct Dec29/30 Data comparison moving. The first proposed Data
 visit overlaps the registered intraday-head 06:20 KST task's allowed run
-window; bind actual availability and the common token gate, not a sleep or
-second writer. The existing fixed20 task is unchanged. January needs its
+window on Dec30, outside the staged Dec29 KST lease pilot. Bind an exact
+caller and positive collector exclusion at both visits; token cooldown
+does not exclude already-authenticated GETs. The existing fixed20 task is
+unchanged. January needs its
 own MODP1 basis and owner evidence; no GPU fit was predeclared. Reversible
 improvement: preserve the native phase/reason in the next nightly diagnostic
 release rather than treat `exact_cycle_advanced` as progress or cut required
