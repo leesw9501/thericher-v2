@@ -175,6 +175,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   Claude scope challenge:
   `A/data/fixed20-terminal-ref-candidate-20261225-r2-v1/CLAUDE-WRITER-SCOPE-20261224.json`
   SHA256 `b672303d809ac339de28ec8c7e40d59165caf83c22c414670ee27213e67d8841`.
+  Separate Dec29-31 short-swing research uses native fixed20 marks:
+  `A/research/fixed20-as-observed-swing-20261229-v1/adapter.py`
+  (SHA256 `ca3987e26f018f18a1e8dd289cce8c9e5e4227bc3c8d8817810e11ff918b0aad`).
+  Native calendar plans returned 20 routes and 390 labels on all three dates.
+  The invented native Grid replay and five refusals passed, including a
+  cold result, a crossed signal terminal and a late publication. Actual
+  r2 producer, independent closure for each result and authenticated
+  pre-open publication remain unbound. No inputs or outcomes opened.
+  `agents/engine-research.md` freezes the marks, costs and comparisons.
   Separate NAS100+SPY daily owner is source-blocked: its installed
   `A/data/current-native-daily100-spy-context-runtime-preparation-20261029-v1/technical-r1/SOURCE.json`
   SHA256 `61a9e50887aa88a47ee8de6cfd6ed3f4570143e2a53505f632914676347c4011`

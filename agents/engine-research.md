@@ -7,6 +7,19 @@ No completed fit/forward/evaluation is repeated for GPU occupancy.
 
 ## Current Work
 
+### Dec29 As-Observed Short Swing
+
+`fixed20-as-observed-swing-20261229-v1` is separate from H3. Rank the frozen
+20 routes by Dec29 first-to-last regular-minute return, take the top five
+with native route order as the tiebreak, and seal before Dec30 14:25 UTC.
+Use Dec30/31 09:30 ET labeled last prices and one Dec30 15:59 drawdown mark.
+Compare same-gross 20-name EW and cash at modeled 25 bp per side. These
+are raw-price descriptive metrics, not official opens, fills or alpha.
+Sampled drawdown includes pre- and post-liquidation NAV, so the exit fee
+can itself produce a drawdown from the final gross mark.
+All routes and an independent fresh terminal/owner chain must qualify;
+do not substitute dates or shrink the axis. No installation or result yet.
+
 ### 2027-01-05 Fixed-Half Forward Precommit
 
 `h3-fixed-half-forward-20270105-v1` is a distinct one-cohort measurement,
