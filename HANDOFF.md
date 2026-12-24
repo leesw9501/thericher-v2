@@ -425,6 +425,21 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   exercised. Next prepare exact paired Exec values/rollback against the
   original readback and establish positive relevant-writer closure before any
   action-only migration. Do not deploy one collector without the other.
+  `head-direct-cli-r2/SOURCE.json` SHA256
+  `8d1519c71dc8a04dab8bda260e47b1bc36403e2581da750d615d9dcda8f6d11f`
+  replaces the single-slot authority fixture with all four existing head
+  slots on one finite KST pilot day. Incomplete/late authority refused;
+  all 605 pins cold-imported and the inert native pipe still passed.
+  `paired-action-preparation-20261228-v1/RESULT.json` SHA256
+  `f249518194368c28ebb2001e28ec995618cbca31a0a59c228453e9493b3fe57b`
+  binds an inert Dec29 KST draft: head 00:29/02:28/04:24/06:20, daily
+  06:40 for Dec28 session. The native Parser accepted both exact proposed
+  Exec triples and restored the original actions in memory without changing
+  other definition fields. Actual registered definitions/ACLs remained
+  unchanged. No enrolled profile or production authority was written.
+  Before actual migration bind positive prior-owner closure and a named
+  restore of the original actions after the finite pilot; one-day authority
+  must not quietly leave recurring collectors inactive on expiry.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
