@@ -294,6 +294,16 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   shared token/request timing root. Claude's categorical challenge and
   reversal condition are in `CALIBRATION-REVIEW.json` beside that observation,
   SHA256 `05c3af9914972baa00793c5350aac0295f059dc1256da977f9a849b72b822f97`.
+  The existing head capture acquires Linux `flock` on `.backfill.lock`
+  before collecting. An invented file on the pinned Docker head image
+  proved that a writable directory bind and a read-only file-only bind
+  contended on the same lock across containers, and acquisition returned
+  after holder exit. `A/data/head-calibration-shared-cache-lock-20261225-v1/RESULT.json`
+  SHA256 `e0ca3e7a019a96f7846025bea00692e6e62b8eee8efaa8494b8a3ffb131d8374`.
+  A calibration may use this existing lock without mounting market rows
+  only after binding the live, unchanged lock object and the same Linux
+  backend. This is not Windows/Docker interoperability, original owner
+  closure, or exclusion of any other collector, bank writer or observer.
   Token exclusion does not exclude GETs from an authenticated collector.
   The future 06:40 replacement still needs an effect-time check
   of the actual 06:20 collector return, detached closure and no eligible
