@@ -248,8 +248,31 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   `bffca92e13052459cff57176da3604301fdf3b83284d46998a991f487b8c4f73`
   demonstrates release with invented admission, and retention with missing
   events or withheld descendant admission, using actual inert Compose runs.
-  The fixture does not establish the real host callback. Bind that callback
-  and the NAS100 supervisor's exact native child closure before cutover.
+  Adopted staged source: `host-job-r3/RESULT.json` SHA256
+  `45931e045cf682c28fe090f10c68c7a17335a4e54626b301ee831023d23a70e5`.
+  The isolated Data supervisor starts the Compose CLI in a non-breakaway Job, forwards
+  only the selected stdio handles, and requires both an empty Job and the
+  exact daemon closure before releasing the shared lease. Inert Compose
+  preserved its invented stdout; missing events and an injected nonclean
+  Job result both kept the lease. This is not admission of the installed
+  action.
+  The in-place r2 variant failed four frozen H3 digest checks in full run
+  `r-e7777d64`; it was never committed. Restored exact tracked code and tests
+  from the previously verified tree, confirmed no non-doc diff, and passed
+  84 targeted tests including all four H3 digest cases. Do not refresh the
+  legacy H3 digest to admit the Data supervisor.
+  Claude's staged-only verdict is `host-job-r2/CLAUDE-VERDICT.json` in the
+  same package. Focused `host-job-r2/FAULTS.json` SHA256
+  `e04e37e470355f3d3c2f4bf67aed689d54f5ebb88fc1917ba5088e7caab5f3de`
+  confirms selected duplicate handles closed on injected launch failure,
+  native Job breakaway was denied and mismatched container identity was refused.
+  Bind both candidates to `M/us_equities/kis_paper_private/collection-control-v1/collector-lifetime-v1`.
+  The absent directory was prepared empty under held Windows ancestor
+  handles and its protected DACL read back; no owner marker was created.
+  `host-job-r2/SHARED-ROOT.json` SHA256
+  `cdfcf0f6beb1fb86632f7299350fe217032d35adc30e15306e4b93b2768bcd73`.
+  Bind both actual actions to the measured directory identity before cutover.
+  Do not repurpose the Job witness as broker or daemon evidence.
   NAS100 `technical-r6/SOURCE.json` SHA256
   `7fe1662b53fd500251edb7dc919bcbe6e65b61b5c373822382ec78da530a9154`
   now joins the quiet launcher's actual child handle PID/creation time to
@@ -257,6 +280,13 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   passed; a grandchild claim and wrong birth both withheld. All 84 source
   pins verified and production entries remain inert. This is a staged
   identity join, not shared-lease adoption or a new collector deployment.
+  Successor `technical-r7/SOURCE.json` SHA256
+  `d1294048815675fa1f49c654b251363f21162514671368ea66c83894242bca1f`
+  verified all 88 pins and holds the common lease before attempt creation.
+  The worker checks it before loading config. In native invented runs an
+  existing claim refused before config, a direct clean Job path released the
+  claim, and a leftover descendant withheld publication/release after Job
+  containment. Actual paired definitions and activation are still absent.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
@@ -386,6 +416,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   exact forecast clocks. It contains no runtime authority, placeholder
   admission or scheduler installation. Bind the actual Jan4 READY/source,
   session basis and independent owner closure before reading input.
+  `owner-closure-stage-v1/invented-once/RESULT.json` under that prebind root,
+  SHA256 `fb9573d9520a961d56df5118e9a9a5e244bd434a6874d7f52252a86eb7f4a405`,
+  verified a direct Windows process handle/image/birth/argv and zero exit
+  joined to the exact source and seal. The unchanged reader admitted 17
+  invented scores. Wrong identity, source, seal, late/nonzero exit and
+  republish withheld. The clock was mapped for the invented fixture; there
+  was no actual forecast, isolation admission or schedule. Next bind the
+  actual host and Jan4 producer closure; no new fit is needed.
   The tracked Jan4 attachment
   binds basis and source to its READY and returned result digest. Jan5 now
   joins that digest with a separate exact successful owner closure before
