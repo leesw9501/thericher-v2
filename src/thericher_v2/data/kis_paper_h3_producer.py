@@ -33,6 +33,12 @@ NOV27_CAPTURE_CLOSES_UTC = datetime(2026, 11, 27, 18, 40, tzinfo=UTC)
 NOV27_INPUT_HARD_STOP_UTC = datetime(2026, 11, 27, 18, 45, tzinfo=UTC)
 NOV27_DECISION_UTC = datetime(2026, 11, 30, 14, 25, tzinfo=UTC)
 
+JAN4_AS_OF = date(2027, 1, 4)
+JAN4_CAPTURE_OPENS_UTC = datetime(2027, 1, 4, 21, 30, tzinfo=UTC)
+JAN4_CAPTURE_CLOSES_UTC = datetime(2027, 1, 4, 21, 40, tzinfo=UTC)
+JAN4_INPUT_HARD_STOP_UTC = datetime(2027, 1, 4, 21, 45, tzinfo=UTC)
+JAN5_DECISION_UTC = datetime(2027, 1, 5, 14, 25, tzinfo=UTC)
+
 
 @dataclass(frozen=True)
 class H3ProducedInput:
@@ -113,6 +119,51 @@ def produce_nov27_h3_publisher_input_once(
         as_of=NOV27_AS_OF,
         opens=NOV27_CAPTURE_OPENS_UTC,
         closes=NOV27_CAPTURE_CLOSES_UTC,
+        binding=binding,
+        market_root=market_root,
+        artifact_root=artifact_root,
+        input_root=input_root,
+        clock=clock,
+        owner_ready=owner_ready,
+        config_loader=config_loader,
+        prefix_features=prefix_features,
+        parse_input=parse_input,
+        monotonic=monotonic,
+        sleeper=sleeper,
+    )
+
+
+def produce_jan4_h3_publisher_input_once(
+    *,
+    market_root: Path,
+    artifact_root: Path,
+    input_root: Path,
+    data_source_sha256: str,
+    synthetic: bool,
+    clock: Callable[[], datetime],
+    owner_ready: Callable[[], CaptureReadiness],
+    config_loader: Callable[[], KisPaperMarketDataConfig],
+    prefix_features: Callable[..., tuple[np.ndarray, np.ndarray]],
+    parse_input: Callable[..., tuple[dict, dict]],
+    monotonic: Callable[[], float] | None = None,
+    sleeper: Callable[[float], None] | None = None,
+) -> H3ProducedInput:
+    """Publish one fresh Jan4 MODP1 prefix for the Jan5 fixed-half forecast.
+
+    Native capture must close before 21:40 UTC, reserving five minutes for
+    parser readback and READY publication before 21:45 UTC. The launcher must
+    prebind source, owner, roots, clock, Paper loader, original H123 transform
+    and consumer parser, and qualify the regular-session basis and finality
+    separately. This API does not discover credentials, adopt old input or
+    retry interrupted custody.
+    """
+    binding = H3InputBinding(
+        data_source_sha256, JAN5_DECISION_UTC, JAN4_INPUT_HARD_STOP_UTC, synthetic
+    )
+    return _produce_h3_publisher_input_once(
+        as_of=JAN4_AS_OF,
+        opens=JAN4_CAPTURE_OPENS_UTC,
+        closes=JAN4_CAPTURE_CLOSES_UTC,
         binding=binding,
         market_root=market_root,
         artifact_root=artifact_root,

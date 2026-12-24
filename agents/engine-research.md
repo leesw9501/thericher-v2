@@ -44,11 +44,21 @@ The Jan5 H123 score bridge executed both pinned CPU models once on invented
 arrays; the Jan8 native parser, marks projector and paired replay passed with
 invented MODP1 pages. The old entry points still reject January dates. No
 launcher, owner admission, market capture, seal or evaluation exists for this
-cohort yet. Next bind the Jan4/Jan8 owners and the independent seal/target
-digests. KIS's [public daily-price example](https://github.com/koreainvestment/open-trading-api/blob/main/examples_user/overseas_stock/overseas_stock_functions.py)
-does not establish 23/5 inclusion or in-window finality. Preserve a distinct
-predeclared source check against regular-session marks, not a retuned outcome
-test or substitute source. Keep the old dates and target custody intact.
+cohort yet. Tracked Jan4 capture closes before 21:40 UTC, with READY before
+21:45; Jan8 capture closes before 21:45 and publication before 21:50.
+The Jan5 seal and Jan8 custody prebind require the same session-basis digest;
+independent forecast and target owner closures are checked before replay.
+The joined path passed with invented data, including the original H123
+transform/parser on invented Jan4 pages. Next bind actual protected owners
+and exact source/root/process witnesses. KIS's [official API workbook](https://apiportal.koreainvestment.com/files/download/apiCollection/API_COLLECTION)
+(`HHDFS76240000`, workbook SHA256
+`f0310891f5d681944c3c2a9e9e6f7ba284980c12e791a5aea18bd89f8dd9609a`)
+warns that a US same-day open can be corrected the next day and that its free
+OHLC can differ from other services. It does not establish 23/5 inclusion or
+finality in our windows. Use a distinct predeclared source check against
+regular-session marks, not a retuned outcome test or substitute source. A
+matching sample alone does not prove universal finality. Keep the old dates
+and target custody intact.
 
 Prospective block critical dependency, Nov26: the Dec9 after-close capture
 can supply slot 2's target and slot 3's inference-only prefix, but neither

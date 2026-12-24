@@ -33,6 +33,10 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   A separate current COM read matched the original exit Task's registered XML,
   definition XML and API7 ACL pins, with zero exact hidden-inclusive running
   instances and no recorded start. This does not attest detached actors.
+  The pinned offline binding's exact Docker volume still exists (local
+  driver); no container referenced it by that name in the current metadata
+  sample. Writable aliases or native actors were not ruled out. No custody
+  payload was opened and no result changed.
 - Data and Engine Research reviewed separate future inputs. Dec21 was part
   of the old block, not a new comparison. A successor candidate is a fresh
   Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
@@ -42,9 +46,12 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   and missing-input behavior. Both calendars and native request shapes
   checked. The Jan5 score bridge and Jan8 marks/replay entry points are now
   implemented and tested on invented inputs. The existing pinned checkpoint
-  bytes produced one synthetic CPU forward per head. Jan4/Jan8 Data owners,
-  the seal/readout binding and MODP1 regular-session evidence are still needed.
-  No task, fit, actual forecast or target read was performed.
+  bytes produced one synthetic CPU forward per head. Jan4 native capture to
+  READY, Jan5 single pre-open seal/readback, and Jan8 native target custody
+  now join through one exact session-basis digest. Invented handoffs passed;
+  actual host/owner bindings, independent closure and positive MODP1
+  regular-session evidence are still needed. No task, fit, actual forecast
+  or target read was performed.
 
 ## Dec14 Runtime Readback
 

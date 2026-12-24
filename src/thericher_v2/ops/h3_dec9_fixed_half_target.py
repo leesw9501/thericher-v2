@@ -19,6 +19,7 @@ from thericher_v2.ops.h3_dec4_fixed_half_plan import ENTRY_OPEN
 from thericher_v2.ops.h3_dec4_fixed_half_reader import INTERVAL, Dec4FixedHalfForecast
 from thericher_v2.ops.h3_fixed_half_block_readout import BLOCK_RELEASE_AT
 from thericher_v2.ops.h3_fixed_half_slot_evaluate import evaluate_dec4_fixed_half_slot
+from thericher_v2.research.prospective_h3_calendar import H3Interval
 from thericher_v2.research.prospective_h3_marks import (
     ProspectiveH3Marks,
     project_prospective_h3_marks,
@@ -61,30 +62,11 @@ class Dec9TargetPins:
         return self._prebind(H3DailyPanelPlan(NET25_H3_AXIS, INTERVAL.expiry))
 
     def _prebind(self, plan):
-        if not (
-            type(self.owner) is str
-            and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,127}", self.owner)
-            and all(_digest(value) for value in (self.source_sha256, self.attempt_sha256))
-        ):
-            raise ValueError("dec9_target_pins")
-        a, b = self.data_root, self.market_root
-        if (
-            any(not p.is_absolute() or p == p.parent or ".." in p.parts for p in (a, b))
-            or a.is_relative_to(b)
-            or b.is_relative_to(a)
-        ):
-            raise ValueError("dec9_target_roots")
-        clocks = (
-            self.prebound_at,
-            self.capture_opens,
-            self.capture_closes,
-            self.seal_before,
-            self.release_at,
-        )
-        close = plan.as_of_close_utc
-        if not (
-            all(map(_utc, clocks))
-            and self.prebound_at
+        return _target_prebind(self, plan, _DEC9_PROOF, self._valid_clocks)
+
+    def _valid_clocks(self, close):
+        return (
+            self.prebound_at
             < ENTRY_OPEN
             < close
             < self.capture_opens
@@ -92,27 +74,83 @@ class Dec9TargetPins:
             < self.seal_before
             < close.replace(hour=0) + timedelta(days=1)
             and self.release_at >= BLOCK_RELEASE_AT
-        ):
-            raise ValueError("dec9_target_pin_clock")
-        return _sha(
-            _json(
-                dict(
-                    schema=_SCHEMA,
-                    cohort=[day.isoformat() for day in INTERVAL],
-                    owner=self.owner,
-                    source=self.source_sha256,
-                    attempt=self.attempt_sha256,
-                    data_root=str(a),
-                    market_root=str(b),
-                    queries=[query.document() for query in plan.queries],
-                    prebound_at=self.prebound_at.isoformat(),
-                    capture_opens=self.capture_opens.isoformat(),
-                    capture_closes=self.capture_closes.isoformat(),
-                    seal_before=self.seal_before.isoformat(),
-                    release_at=self.release_at.isoformat(),
-                )
+        )
+
+
+@dataclass(frozen=True)
+class _TargetProof:
+    schema: str
+    interval: H3Interval
+    release_at: datetime
+    owner_schema: str
+    attempt_schema: str
+    pin_schema: str
+    project_marks: Callable
+    require_marker_elapsed: bool = False
+    bind_session_basis: bool = False
+
+    def basis_binding(self, pins):
+        if not self.bind_session_basis:
+            return {}
+        if not _digest(pins.session_basis_sha256):
+            raise ValueError("h3_target_session_basis")
+        return {"session_basis_sha256": pins.session_basis_sha256}
+
+
+_DEC9_PROOF = _TargetProof(
+    _SCHEMA,
+    INTERVAL,
+    BLOCK_RELEASE_AT,
+    "H3_DEC9_OWNER_CLOSED_V1",
+    "H3_DEC9_DATA_ATTEMPT_V1",
+    "H3_DEC9_TARGET_PIN_V1",
+    lambda panel: project_prospective_h3_marks(panel, INTERVAL),
+)
+
+
+def _target_prebind(pins, plan, proof, valid_clocks):
+    if not (
+        type(pins.owner) is str
+        and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,127}", pins.owner)
+        and all(_digest(value) for value in (pins.source_sha256, pins.attempt_sha256))
+    ):
+        raise ValueError("dec9_target_pins")
+    a, b = pins.data_root, pins.market_root
+    if (
+        any(not p.is_absolute() or p == p.parent or ".." in p.parts for p in (a, b))
+        or a.is_relative_to(b)
+        or b.is_relative_to(a)
+    ):
+        raise ValueError("dec9_target_roots")
+    clocks = (
+        pins.prebound_at,
+        pins.capture_opens,
+        pins.capture_closes,
+        pins.seal_before,
+        pins.release_at,
+    )
+    if not (all(map(_utc, clocks)) and valid_clocks(plan.as_of_close_utc)):
+        raise ValueError("dec9_target_pin_clock")
+    return _sha(
+        _json(
+            dict(
+                schema=proof.schema,
+                cohort=[day.isoformat() for day in proof.interval],
+                owner=pins.owner,
+                source=pins.source_sha256,
+                attempt=pins.attempt_sha256,
+                data_root=str(a),
+                market_root=str(b),
+                queries=[query.document() for query in plan.queries],
+                prebound_at=pins.prebound_at.isoformat(),
+                capture_opens=pins.capture_opens.isoformat(),
+                capture_closes=pins.capture_closes.isoformat(),
+                seal_before=pins.seal_before.isoformat(),
+                release_at=pins.release_at.isoformat(),
+                **proof.basis_binding(pins),
             )
         )
+    )
 
 
 def _identity(info):
@@ -219,13 +257,27 @@ def read_dec9_fixed_half_target(
     isolation and no active/unknown custody writer. None can be inferred from
     local files. This reader never opens wire bodies, forecasts or feature input.
     """
-    if (
-        type(pins) is not Dec9TargetPins
-        or not _utc(pins.release_at)
-        or not all(_digest(value) for value in (prebind_sha256, data_owner_sha256))
+    if type(pins) is not Dec9TargetPins:
+        raise ValueError("dec9_target_binding")
+    return _read_fixed_half_target(
+        pins,
+        _DEC9_PROOF,
+        prebind_sha256=prebind_sha256,
+        data_owner_sha256=data_owner_sha256,
+        data_owner_closed=data_owner_closed,
+        reader_ready=reader_ready,
+        clock=clock,
+    )
+
+
+def _read_fixed_half_target(
+    pins, proof, *, prebind_sha256, data_owner_sha256, data_owner_closed, reader_ready, clock
+):
+    if not _utc(pins.release_at) or not all(
+        _digest(value) for value in (prebind_sha256, data_owner_sha256)
     ):
         raise ValueError("dec9_target_binding")
-    last = max(BLOCK_RELEASE_AT, pins.release_at)
+    last = max(proof.release_at, pins.release_at)
 
     def time_check():
         nonlocal last
@@ -241,7 +293,7 @@ def read_dec9_fixed_half_target(
         time_check()
 
     gate()
-    plan = H3DailyPanelPlan(NET25_H3_AXIS, INTERVAL.expiry)
+    plan = H3DailyPanelPlan(NET25_H3_AXIS, proof.interval.expiry)
     if pins._prebind(plan) != prebind_sha256:
         raise ValueError("dec9_target_prebind")
     data = pins.data_root
@@ -296,7 +348,7 @@ def read_dec9_fixed_half_target(
             "target_custody_sha256",
         )
         if (
-            closure["schema"] != "H3_DEC9_OWNER_CLOSED_V1"
+            closure["schema"] != proof.owner_schema
             or closure["source_sha256"] != pins.source_sha256
             or closure["target_status"] != "pinned"
             or not _digest(closure["target_custody_sha256"])
@@ -317,7 +369,7 @@ def read_dec9_fixed_half_target(
         started, closed = _stamp(attempt["started_at"]), _stamp(closure["closed_at"])
         pid, birth = attempt["pid"], closure["native_start"]
         if not (
-            attempt["schema"] == "H3_DEC9_DATA_ATTEMPT_V1"
+            attempt["schema"] == proof.attempt_schema
             and attempt["owner"] == pins.owner
             and attempt["launch_attempt_sha256"] == pins.attempt_sha256
             and attempt["source_sha256"] == pins.source_sha256
@@ -334,9 +386,12 @@ def read_dec9_fixed_half_target(
         ):
             raise ValueError("dec9_target_attempt")
         gate()
+        if proof.require_marker_elapsed and closed > last:
+            raise ValueError("dec9_target_owner_not_closed")
         if data_owner_closed(pid, birth, data_owner_sha256) is not True:
             raise ValueError("dec9_target_owner_not_closed")
         before = membership()
+        basis = proof.basis_binding(pins)
         seal = _record(
             read(target / "TARGET-CUSTODY.json", closure["target_custody_sha256"]),
             "schema",
@@ -345,19 +400,21 @@ def read_dec9_fixed_half_target(
             "capture_state_sha256",
             "capture_closed_at",
             "sealed_at",
+            *basis,
         )
         captured, sealed = _stamp(seal["capture_closed_at"]), _stamp(seal["sealed_at"])
         if not (
-            seal["schema"] == _SCHEMA
-            and seal["cohort"] == [day.isoformat() for day in INTERVAL]
+            seal["schema"] == proof.schema
+            and seal["cohort"] == [day.isoformat() for day in proof.interval]
             and seal["prebind_sha256"] == prebind_sha256
+            and all(seal[key] == digest for key, digest in basis.items())
             and started <= captured < pins.capture_closes
             and captured <= sealed <= closed
         ):
             raise ValueError("dec9_target_custody")
         pin = _json(
             dict(
-                schema="H3_DEC9_TARGET_PIN_V1",
+                schema=proof.pin_schema,
                 attempt_record_sha256=closure["attempt_sha256"],
                 prebind_sha256=prebind_sha256,
                 capture_state_sha256=seal["capture_state_sha256"],
@@ -372,7 +429,7 @@ def read_dec9_fixed_half_target(
             plan,
             ((item, read(path, item.native["sha256"], _NATIVE_LIMIT)) for path, item in members),
         )
-        marks = project_prospective_h3_marks(panel, INTERVAL)
+        marks = proof.project_marks(panel)
         for path, (digest, limit, _) in observed.items():
             read(path, digest, limit)
         if membership() != before:

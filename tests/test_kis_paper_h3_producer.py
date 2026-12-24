@@ -1,15 +1,22 @@
 import hashlib
 import json
+import os
 import socket
+import sys
 import urllib.request
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from types import ModuleType
 from urllib.parse import parse_qs, urlsplit
 
 import numpy as np
 import pytest
 
 from thericher_v2.data.kis_paper_h3_daily_panel import NET25_H3_AXIS, H3DailyPanelPlan
-from thericher_v2.data.kis_paper_h3_producer import produce_dec3_h3_publisher_input_once
+from thericher_v2.data.kis_paper_h3_producer import (
+    produce_dec3_h3_publisher_input_once,
+    produce_jan4_h3_publisher_input_once,
+)
 from thericher_v2.execution import kis_market_data as market
 from thericher_v2.execution import kis_paper_data_capture as capture
 from thericher_v2.models.h3_publisher_input import read_h3_publisher_input
@@ -24,13 +31,20 @@ CLOSE = OPEN + timedelta(minutes=10)
 LIMIT = OPEN + timedelta(minutes=15)
 DECISION = datetime(2026, 12, 4, 14, 25, tzinfo=UTC)
 SOURCE = "3" * 64
+JAN_OPEN = datetime(2027, 1, 4, 21, 30, tzinfo=UTC)
+JAN_CLOSE = JAN_OPEN + timedelta(minutes=10)
+JAN_LIMIT = JAN_OPEN + timedelta(minutes=15)
+JAN_DECISION = datetime(2027, 1, 5, 14, 25, tzinfo=UTC)
+JAN_KEYS = [f"20270105|{i:02d}" for i in range(17)]
 
 
 @pytest.fixture
-def dated_run(tmp_path, monkeypatch):
-    now = OPEN
+def dated_run(tmp_path, monkeypatch, request):
+    opens = getattr(request, "param", OPEN)
+    closes = opens + timedelta(minutes=10)
+    now = opens
     calls = []
-    sessions = H3DailyPanelPlan(NET25_H3_AXIS).sessions
+    sessions = H3DailyPanelPlan(NET25_H3_AXIS, opens.date()).sessions
 
     def set_clock(stamp):
         nonlocal now
@@ -51,6 +65,7 @@ def dated_run(tmp_path, monkeypatch):
 
     class Opener:
         def open(self, request, timeout):
+            assert opens <= now < closes
             url = urlsplit(request.full_url)
             method = request.get_method()
             calls.append(method)
@@ -61,7 +76,7 @@ def dated_run(tmp_path, monkeypatch):
             i = len(calls) - 2
             symbol, venue = NET25_H3_AXIS[i]
             assert parse_qs(url.query) == dict(
-                SYMB=[symbol], EXCD=[venue], GUBN=["0"], BYMD=["20261203"], MODP=["1"]
+                SYMB=[symbol], EXCD=[venue], GUBN=["0"], BYMD=[opens.strftime("%Y%m%d")], MODP=["1"]
             )
             return Response(
                 dict(
@@ -103,9 +118,9 @@ def dated_run(tmp_path, monkeypatch):
         return arrays, header
 
     options = dict(
-        market_root=tmp_path / "market/dec3",
-        artifact_root=tmp_path / "artifacts/dec3",
-        input_root=tmp_path / "input-dec4",
+        market_root=tmp_path / "market" / opens.strftime("%Y%m%d"),
+        artifact_root=tmp_path / "artifacts" / opens.strftime("%Y%m%d"),
+        input_root=tmp_path / "input",
         data_source_sha256=SOURCE,
         synthetic=True,
         clock=lambda: now,
@@ -115,7 +130,7 @@ def dated_run(tmp_path, monkeypatch):
         ),
         prefix_features=features,
         parse_input=parse_input,
-        monotonic=lambda: (now - OPEN).total_seconds(),
+        monotonic=lambda: (now - opens).total_seconds(),
         sleeper=lambda seconds: set_clock(now + timedelta(seconds=seconds)),
     )
     return options, calls, set_clock
@@ -276,3 +291,114 @@ def test_withholds_handoff_on_deadline_or_state_drift(failure, dated_run):
         produce_dec3_h3_publisher_input_once(**(options | {"parse_input": change_during_parse}))
     assert calls == ["POST"] + ["GET"] * 19
     assert not (options["input_root"] / "READY.json").exists()
+
+
+def validate_jan_input(arrays, header, *, expected_source, role, expected_keys, synthetic):
+    assert header["schema"] == "SHORT_SWING_H123_INPUT_V1"
+    assert header["producer"] == "Data.ShortSwingEndpointProducer"
+    assert header["consumer"] == "EngineResearch.ShortSwingHorizonInput"
+    assert header["source"] == expected_source == SOURCE
+    assert header["role"] == role == "FUTURE_20270104_ASOF_20270105"
+    assert header["synthetic"] is synthetic is True
+    assert (header["role_start"], header["role_stop"]) == (0, 1)
+    assert arrays["key"].tolist() == expected_keys == JAN_KEYS
+    assert arrays["context_close"].tolist() == ["2027-01-04T21:00:00+00:00"] * 17
+    assert arrays["decision_at"].tolist() == [JAN_DECISION.isoformat()] * 17
+    assert arrays["x"].shape == (17, 60, 12)
+    assert arrays["z"].shape == (17, 8)
+
+
+@pytest.fixture
+def jan_callbacks(monkeypatch):
+    # Opt in to the exact external H123 runtime for the native handoff smoke.
+    source = os.getenv("THERICHER_TEST_H123_PINNED_SOURCE")
+    if source is None:
+        return None, None, validate_jan_input
+    modules = []
+    for name, digest in (
+        ("peer_math", "fc8df2845ff9de4a9a702ed4a0dff6e7ced298a131dcf6a0c7dbf4210785a0fb"),
+        ("half_inference", "293be34fe5a62b70fc182828b5e920b7035b60293a5aa0b9d3ac2f043dea2a37"),
+        ("contract", "075e9c5ddf495ef9e59d83d08f298ab840e0507b8a92d626387a902d33da003e"),
+    ):
+        path = Path(source) / f"{name}.py"
+        raw = path.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == digest
+        module = ModuleType(name)
+        monkeypatch.setitem(sys.modules, name, module)
+        exec(compile(raw, str(path), "exec"), vars(module))
+        modules.append(module)
+    _, features, parser = modules
+    return features.prefix_features, parser.parse_input, parser.validate_input
+
+
+@pytest.mark.parametrize("dated_run", [JAN_OPEN], indirect=True)
+@pytest.mark.parametrize("publish_at", [JAN_CLOSE, JAN_LIMIT])
+def test_jan4_native_capture_to_jan5_ready(dated_run, jan_callbacks, publish_at):
+    options, calls, set_clock = dated_run
+    features, parser, validate = jan_callbacks
+    parsed = []
+
+    def parse_input(root, **pins):
+        if parser is None:
+            header = json.loads((root / "INPUT.json").read_bytes())
+            payload = root / "INPUT.npz"
+            assert hashlib.sha256(payload.read_bytes()).hexdigest() == header["payload_sha256"]
+            with np.load(payload, allow_pickle=False) as archive:
+                arrays = dict(archive)
+        else:
+            arrays, header = parser(root, **pins)
+        validate_jan_input(arrays, header, **pins)
+        parsed.append(True)
+        set_clock(publish_at)
+        return arrays, header
+
+    options["parse_input"] = parse_input
+    if features is not None:
+        options["prefix_features"] = features
+
+    if publish_at == JAN_LIMIT:
+        with pytest.raises(ValueError, match="h3_publisher_outside_window"):
+            produce_jan4_h3_publisher_input_once(**options)
+        assert not (options["input_root"] / "READY.json").exists()
+    else:
+        produced = produce_jan4_h3_publisher_input_once(**options)
+        assert produced.binding.decision_at == JAN_DECISION
+        assert produced.binding.hard_stop == JAN_LIMIT
+        ready_raw = (produced.input_root / "READY.json").read_bytes()
+        assert hashlib.sha256(ready_raw).hexdigest() == produced.ready_sha256
+        ready = json.loads(ready_raw)
+        assert JAN_OPEN <= datetime.fromisoformat(ready["closed_at"]) < JAN_CLOSE
+        assert ready["ready_at"] == JAN_CLOSE.isoformat()
+        pins = dict(binding=produced.binding, ready_sha256=produced.ready_sha256)
+        arrays, header = read_h3_publisher_input(
+            produced.input_root,
+            produced.capture_state_path,
+            **pins,
+            clock=lambda: JAN_DECISION - timedelta(minutes=13),
+            validate_input=validate,
+        )
+        assert arrays["key"].tolist() == JAN_KEYS
+        assert header["role"] == "FUTURE_20270104_ASOF_20270105"
+        with pytest.raises(ValueError, match="h3_publisher_read_clock_mismatch"):
+            read_h3_publisher_input(
+                produced.input_root,
+                produced.capture_state_path,
+                **pins,
+                clock=lambda: JAN_DECISION,
+                validate_input=validate,
+            )
+    assert calls == ["POST"] + ["GET"] * 19
+    assert parsed == [True]
+
+
+@pytest.mark.parametrize("dated_run", [JAN_OPEN], indirect=True)
+@pytest.mark.parametrize(
+    "stamp",
+    [JAN_OPEN - timedelta(microseconds=1), JAN_CLOSE, JAN_LIMIT, JAN_OPEN.replace(tzinfo=None)],
+)
+def test_jan4_refuses_out_of_window_before_effects(stamp, dated_run, tmp_path):
+    options, calls, set_clock = dated_run
+    set_clock(stamp)
+    with pytest.raises(ValueError, match="h3_producer_outside_capture_window"):
+        produce_jan4_h3_publisher_input_once(**options)
+    assert not calls and not list(tmp_path.iterdir())
