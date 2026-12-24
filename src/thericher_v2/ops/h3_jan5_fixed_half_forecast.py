@@ -15,6 +15,7 @@ from thericher_v2.data.kis_paper_h3_producer import JAN4_INPUT_HARD_STOP_UTC
 from thericher_v2.execution.kis_paper_data_capture import _safe_path
 from thericher_v2.models.h3_publisher_input import H3InputBinding, read_h3_publisher_input
 from thericher_v2.ops.h3_dec4_fixed_half_plan import _make_forward_for_keys
+from thericher_v2.ops.h3_jan4_data_owner import Jan4DataResult, _bound_h123_contract
 from thericher_v2.ops.h3_jan8_h3_target import Jan8TargetPins, read_jan8_h3_target
 from thericher_v2.research import nov30_h3_checkpoint_loader as loader
 from thericher_v2.research.prospective_h3_forecast import (
@@ -66,6 +67,52 @@ class Jan5ForecastClose:
     exit_code: int
 
 
+@dataclass(frozen=True)
+class Jan4InputClose:
+    source_sha256: str
+    result_sha256: str
+    closure_sha256: str
+    closed_at: datetime
+    exit_code: int
+
+
+def bind_closed_jan4_input(result, close, *, forecast_source_sha256, owner_closed):
+    """Turn the authenticated Jan4 result and independently proved exit into Jan5 pins."""
+    if not (
+        type(result) is Jan4DataResult
+        and type(close) is Jan4InputClose
+        and type(close.exit_code) is int
+        and close.exit_code == 0
+        and _utc(close.closed_at)
+        and CONTEXT_CLOSE < close.closed_at < JAN4_INPUT_HARD_STOP_UTC
+        and close.source_sha256 == result.pins.evidence.data_source_sha256
+        and close.result_sha256 == result.result_sha256
+        and owner_closed(close) is True
+    ):
+        raise ValueError("jan5_jan4_owner_close")
+    root = result.pins.input_root
+    ready = _read_native(root, str(root / "READY.json"))
+    if sha256(ready).hexdigest() != result.ready_sha256:
+        raise ValueError("jan5_jan4_ready_digest")
+    try:
+        at = datetime.fromisoformat(json.loads(ready)["ready_at"])
+    except (TypeError, ValueError, KeyError):
+        raise ValueError("jan5_jan4_ready_clock") from None
+    if not _utc(at) or not CONTEXT_CLOSE < at <= close.closed_at:
+        raise ValueError("jan5_jan4_ready_clock")
+    if owner_closed(close) is not True:
+        raise ValueError("jan5_jan4_owner_close")
+    return Jan5ForecastPins(
+        forecast_source_sha256,
+        close.source_sha256,
+        close.closure_sha256,
+        result.ready_sha256,
+        result.pins.evidence.parser_sha256,
+        result.pins.evidence.session_basis_sha256,
+        result.pins.synthetic,
+    )
+
+
 def _identity(pins, started):
     return dict(
         study=STUDY,
@@ -84,10 +131,19 @@ def _identity(pins, started):
     )
 
 
-def read_jan4_input_for_forecast(root, capture_state, pins, *, clock, validate_input):
+def read_jan4_input_for_forecast(
+    root, capture_state, pins, *, clock, validate_input=None, parser_source=None
+):
     """Use the digest from admitted Jan4 owner evidence, never a found READY."""
     if type(pins) is not Jan5ForecastPins:
         raise ValueError("jan5_fixed_half_pins")
+    if pins.synthetic:
+        if not callable(validate_input) or parser_source is not None:
+            raise ValueError("jan5_synthetic_parser")
+    else:
+        if validate_input is not None:
+            raise ValueError("jan5_parser_source_required")
+        validate_input = _bound_h123_contract(pins.parser_sha256, parser_source).validate_input
     return read_h3_publisher_input(
         root,
         capture_state,

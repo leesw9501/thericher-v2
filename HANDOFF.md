@@ -51,6 +51,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   digest at readback. This is not proof of a writer. Qualify actual capability
   or wait for verified closure and recheck; do not exempt an image name or
   rerun the expired task. No container creation, private reads or broker calls.
+  `run_current_h20_read()` now binds a new bounded attempt to the original
+  guest and custody profile without the impossible Dec1 time/start check.
+  It pins and locks the measured PowerShell replacement, preserves the
+  five native censuses, and creates a one-use marker only after independent
+  current admission. A real pinned-source preflight refused an unknown owner
+  before writing a marker or launching Docker. The matched outstanding actor
+  is a signed crash handler, not evidence of writes; its token did not
+  establish AppContainer isolation. The separate protected host callback and positive current
+  writer exclusion remain required before an actual read.
 - Data and Engine Research reviewed separate future inputs. Dec21 was part
   of the old block, not a new comparison. A successor candidate is a fresh
   Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
@@ -68,8 +77,12 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   or target read was performed.
   The next host binding can reuse the Nov27 Data bootstrap and Nov30 forecast
   owner chain with the Dec9 direct `pythonw` and exact process checks. Use
-  fresh January roots, clocks and manifests. The Jan4 host must bind the
-  qualified basis to its actual capture and READY before Jan5 can consume it.
+  fresh January roots, clocks and manifests. The tracked Jan4 attachment
+  binds basis and source to its READY and returned result digest. Jan5 now
+  joins that digest with a separate exact successful owner closure before
+  producing forecast pins. Both production roles require the same pinned H123
+  parser bytes. The native protected launcher and actual basis
+  evidence are not installed or claimed by this code.
 
 ## Dec14 Runtime Readback
 

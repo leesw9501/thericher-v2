@@ -130,6 +130,16 @@ def invoke_h20_phase_window(
     task, selects data mounts, or treats guest success as native closure.
     """
     _need(type(at) is datetime and at.utcoffset() is not None and OPENS <= at < LAST_START)
+    return _invoke_h20_read(
+        source_sha256=source_sha256,
+        image=image,
+        mounts=mounts,
+        transport=transport,
+        admission_ready=admission_ready,
+    )
+
+
+def _invoke_h20_read(*, source_sha256, image, mounts, transport, admission_ready):
     _need(
         type(source_sha256) is str
         and len(source_sha256) == 64
