@@ -173,18 +173,34 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   The installed intraday-head and daily routes name the same timing root
   under the configured Compose default, but use different collector leases.
   No retained head container proved its actual bound mount. A mountless,
-  network-disabled inspection of the still-tagged head image confirmed
+  network-disabled inspection of the previous head image confirmed
   legacy token locking only, unlike the workspace atomic directory guard.
   Evidence under `A/data/intraday-head-token-guard-overlay-20261224-v1`:
   `INSTALLED-IMAGE-SOURCE.json` SHA256
   `a5c0e510f436030bb4aa9b180814fdd72583e01d4434e7c048edf707053d1801`.
-  The inactive image overlay adds only exact Git `5bcf002e` token guard
-  bytes. The inert test preserved the collector bytes and original tag,
+  The image overlay adds only exact Git `5bcf002e` token guard bytes.
+  The inert test preserved the collector bytes and then-original tag,
   refused a held guard without removing it, and verified the 300-second
   mark. `CANDIDATE-TOKEN-GUARD-RESULT.json` SHA256
   `f1b4d0709c5b0e912944193aa8da70a711ef6ec938c9eb844a726314d4c2f613`.
-  Not deployed. Token exclusion does not exclude GETs from an authenticated
-  collector. The future 06:40 replacement still needs an effect-time check
+  Windows and Docker also shared an isolated D: fixture: the live Windows
+  guard blocked the Docker claim, and Windows honored the later Docker
+  mark. `CROSS-RUNTIME-TOKEN-PROOF.json` SHA256
+  `f3a4060a5501fa7ba62167949bcefa5b4de7814cb6fad4e8aafcc798d6dc0bf4`.
+  Deployed only the `thericher-v2-kis-paper-intraday-head` image alias after
+  exact prior quiet-owner return, Docker destroy and current scoped closure.
+  The independent historical Windows PID/birth was not retained. Task
+  definition, ACL, rollback image and 00:29 KST next slot were read back;
+  no task or collector was invoked. `PRODUCTION-ALIAS-READBACK.json`
+  SHA256 `9de12a26e721e41bedfc62d746e700ebc33733554ef7d5deb9e25eceb3a3edcf`.
+  Serial 270 passed; fresh parallel `r-1b2473a5` 21,799 passed/26 known
+  Windows-link skips, eight worker roots checked, exact child and lease
+  removed. Ruff and default/research/accounting Compose passed. No new
+  scheduled collection result yet. The existing 23:50 KST Paper owner
+  was not changed. Rollback (only with current closure) is the exact previous
+  digest retained at `localhost/thericher-v2/intraday-head-token-overlay-base:20261224-v1`.
+  Token exclusion does not exclude GETs from an authenticated collector.
+  The future 06:40 replacement still needs an effect-time check
   of the actual 06:20 collector return, detached closure and no eligible
   catch-up; unknown means defer without config load, provider call, timing
   reset or replay. The installed daily source does not perform that check.
