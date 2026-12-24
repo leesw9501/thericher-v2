@@ -141,6 +141,16 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   runtime-result binding before following the terminal to accepted pages.
   This enables a future same-source measurement, not provider finality,
   exact official opening prices or a substitute for the January MODP1 input.
+  The r2 source-only sibling's `runtime-pins.json` SHA256 is
+  `5853618fac770c9d55ffd7dc5bc2b501465e624500ed564f00e0d45204a030b3`.
+  Independent readback matched all 37 members. It pins the actual Docker
+  executable and Linux named-pipe endpoint for the existing metadata query,
+  rejects selector overrides before dispatch, and binds the PowerShell
+  image. Native PowerShell tests used inert fakes; no installed action
+  changed and operational `--run` remains blocked. The installed old Job
+  uses the Windows job-memory limit, not kill-on-close, and its metadata
+  child can resolve a Docker grandchild by PATH. Preserve positive old
+  owner/descendant closure as a separate requirement before migration.
   Separate NAS100+SPY daily owner is source-blocked: its installed
   `A/data/current-native-daily100-spy-context-runtime-preparation-20261029-v1/technical-r1/SOURCE.json`
   SHA256 `61a9e50887aa88a47ee8de6cfd6ed3f4570143e2a53505f632914676347c4011`
