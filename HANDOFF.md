@@ -241,10 +241,28 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   SHA256 `9de12a26e721e41bedfc62d746e700ebc33733554ef7d5deb9e25eceb3a3edcf`.
   Serial 270 passed; fresh parallel `r-1b2473a5` 21,799 passed/26 known
   Windows-link skips, eight worker roots checked, exact child and lease
-  removed. Ruff and default/research/accounting Compose passed. No new
-  scheduled collection result yet. The existing 23:50 KST Paper owner
+  removed. Ruff and default/research/accounting Compose passed. The
+  existing 23:50 KST Paper owner
   was not changed. Rollback (only with current closure) is the exact previous
   digest retained at `localhost/thericher-v2/intraday-head-token-overlay-base:20261224-v1`.
+  The Dec24 15:29 UTC head run used the expected overlay image. The scoped
+  live observation joined the exact started receipt to the capture container;
+  it does not prove Scheduler origin or the host mount-source identity.
+  `A/data/intraday-head-live-overlay-observation-20261224-v1/ACTUAL-LIVE-RESULT.json`
+  SHA256 `8938d82f5585e6cd53d6e2c4b8f625836b6eeed399b7ac49ceb89f0008a998c4`.
+  Validated same-run terminal/capture recovery rejected both QQQ and SPY
+  with `token_request_not_due`. The stable 15:27:04 UTC token-start mark
+  makes the 300-second collector interval due at 15:32:04, after the terminal.
+  A marker-present read-only observer success at 15:27:09 was independently
+  validated; timing corroborates contention, but the timing file has no
+  writer identity. Only the exact receipts prove the recorded outcome.
+  `ACTUAL-RECOVERY-FACTS.json` in the same directory, SHA256
+  `9ba5d27110ab10b3bdee394590aed754ec650327557c982c41a7c6ea1082e1ea`.
+  No replay, lock reset, provider finality, decision-time availability, or
+  useful bar publication was established. A collector-scoped 60-second
+  candidate with a short wait for a known due time is under review for the
+  next owned opportunity, not deployed. Keep the observer, old defaults,
+  shared atomic mark and other owners unchanged.
   Token exclusion does not exclude GETs from an authenticated collector.
   The future 06:40 replacement still needs an effect-time check
   of the actual 06:20 collector return, detached closure and no eligible

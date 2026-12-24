@@ -3,8 +3,12 @@
 Updated 2026-12-24.
 A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 
-The 00:29 KST installed intraday collector is unchanged and awaits its first
-scheduled runtime on the token-gate image. NAS100 `technical-r9` binds an
+The Dec25 00:29 KST installed intraday collector used the expected new
+token-gate image, but terminal recovery rejected both routes with
+`token_request_not_due`. The recorded 00:27:04 KST start was less than
+300 seconds before the run. Do not replay or clear the shared gate. The
+next existing head slot is 02:28 KST; collector-only pacing calibration
+is not installed. NAS100 `technical-r9` binds an
 actual native child before resume in an invented attempt; `head-assembly-r2`
 joins capture, guarded callbacks and immutable invocation receipts in an
 inert full run. The common protected root is prepared; neither launcher is
@@ -12,12 +16,13 @@ installed against it. Enroll and bind both existing actions as a pair.
 Keep the frozen H3 Job source unchanged.
 See HANDOFF.md for source pins and remaining runtime evidence.
 
-Dec24 15:29-15:35 UTC only: the read-only observer
+For the consumed Dec24 15:29 UTC opportunity, the read-only observer
 `A/data/intraday-head-live-overlay-observation-20261224-v1/observe.ps1`
 (SHA256 `8f8bcdf528d3252037654e5d4095f9fb8a5eb898ed03010ede4ed2a5a09a3f7d`)
 joins the validated started receipt's run ID to the unique live capture's
 image and mount roles. Native syntax, early-window refusal and canonical
-`sha256:` format against the prior real receipt passed.
+`sha256:` format against the prior real receipt passed. Actual live and
+terminal recovery evidence is linked in HANDOFF.
 It does not invoke a task or prove provider results, Scheduler origin or
 mount-source identity. Read the independently bound terminal and capture
 receipts after the existing run; a missed live observation stays unknown.
