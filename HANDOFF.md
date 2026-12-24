@@ -369,6 +369,24 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   both intended registrations read back; neither Task action must contain
   the record's own digest. This record never grants runtime process or
   collector admission, and no production enrollment was written.
+  `head-protected-owner-r1/RESULT.json` SHA256
+  `c590d2c5cfb46c655ff513ae3816f74335203ed3c43f8b80e8482df01d6778a4`
+  combines the shared directory, paired enrollment and stable caller with
+  the exact four existing head slots and 90-minute outer limit. Real root
+  checks were read-only and owner/registration were invented. Partial pair,
+  late start and reuse of a returned callback refused. The scoped Claude
+  verdict is `withhold_deployment` at `head-protected-owner-r1/CLAUDE-VERDICT.json`
+  SHA256 `908d7e114a2b00b2e88582dfd7d159bde6a99bc19155580ce99153a7ff73701a`:
+  unknown termination could hold both collectors. Separate lifetime locks
+  would permit the cross-collector overlap this change fixes. Keep one
+  paired exclusion and finish exact positive recovery before cutover; do
+  not reclaim by elapsed time or block independent research/Paper work.
+  Daily `technical-r11/SOURCE.json` SHA256
+  `6e5da4a774f889cfc98b5abbdad222ee65e5f115494d6fea5758c9f7a2a9952a`
+  joins the native direct owner to the prebound 06:40 slot/session for
+  `protected_main`; 103 pins verified. Wrong slot/as-of/action/PID/birth and
+  instance drift refused in the native/synthetic check. The direct image is
+  the versioned CPython `pythonw.exe`, not the unversioned junction.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
@@ -517,6 +535,12 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   mapping was fixture-only; wrong argv, result, basis or READY, late/nonzero exit,
   and duplicate closure withheld. The actual regular-session basis and
   collector/owner admission remain unobserved. No protected input or fit.
+  `A/data/h3-jan4-h123-input-binding-20270104-v1/source_adapter.py`, SHA256
+  `3e6b9b0267238ae40ef15f7fa47fae6ce4e26fd46fd5cd69ab0f546fdd179831`,
+  binds the exact January feature/parser source without model libraries. The
+  real writer/reader accepted 17 invented rows and refused an incomplete
+  prefix. A Dec29/30 agreement can only qualify that same-anchor measurement;
+  it cannot supply Jan4's actual session basis or cutoff evidence.
   The tracked Jan4 attachment
   binds basis and source to its READY and returned result digest. Jan5 now
   joins that digest with a separate exact successful owner closure before
