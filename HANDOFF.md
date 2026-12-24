@@ -33,6 +33,17 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   and reader profile must qualify together on the deployed source tree; do
   not overlay unrelated custody changes or assume old parsers can roll back
   after newer `plan_quote`/stock-owner records have been written.
+  Separate diagnostic-only Docker candidate built from the exact installed
+  Oct17 image, applying only the three production-file changes from 11076f61
+  to its frozen source. All 474 source members matched the base plus those
+  three changes; seven invented phase/reason cases and all ten categorical
+  receipts passed the host and offline validators. Both entry points were
+  inert by default with network disabled and no private mounts. Exact
+  `A/execution/nightly-pending-visit-diagnostic-20261224-v1/INERT-RESULT.json`
+  SHA256 `3ad4b05e8d990ff632b5b6b2ecdfd8aa3fdca1991ac74772b65322f261ddcb9b`.
+  This is a build candidate, not an installed release. Still bind the exact
+  quiet launcher/reader profile and confirm relevant owner closure and
+  private format compatibility before any migration. Original task unchanged.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -72,6 +83,11 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   and rejected both out-of-window clocks and both unready-owner cases
   before reaching the loader. It has no standalone launch path. The
   protected launcher, scoped availability and closure remain unqualified.
+  The past Dec3 and existing fixed20 launch patterns are reusable references,
+  but their pinned tasks cannot authenticate this separate caller. Bind a
+  fresh exact quiet launcher and actual shared collector exclusion during the
+  prebound windows, including detached workers. A Ready state or a token
+  cooldown alone cannot establish that exclusion.
 
 ## Dec24 H20 Reconciliation
 
