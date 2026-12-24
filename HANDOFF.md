@@ -170,6 +170,24 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   source `61a9e508...` with the unchanged 06:40 KST next slot. A new
   repin needs fresh exact owner closure and the original scoped gates;
   preserve any unknown predecessor debit.
+  The installed intraday-head and daily routes name the same timing root
+  under the configured Compose default, but use different collector leases.
+  No retained head container proved its actual bound mount. A mountless,
+  network-disabled inspection of the still-tagged head image confirmed
+  legacy token locking only, unlike the workspace atomic directory guard.
+  Evidence under `A/data/intraday-head-token-guard-overlay-20261224-v1`:
+  `INSTALLED-IMAGE-SOURCE.json` SHA256
+  `a5c0e510f436030bb4aa9b180814fdd72583e01d4434e7c048edf707053d1801`.
+  The inactive image overlay adds only exact Git `5bcf002e` token guard
+  bytes. The inert test preserved the collector bytes and original tag,
+  refused a held guard without removing it, and verified the 300-second
+  mark. `CANDIDATE-TOKEN-GUARD-RESULT.json` SHA256
+  `f1b4d0709c5b0e912944193aa8da70a711ef6ec938c9eb844a726314d4c2f613`.
+  Not deployed. Token exclusion does not exclude GETs from an authenticated
+  collector. The future 06:40 replacement still needs an effect-time check
+  of the actual 06:20 collector return, detached closure and no eligible
+  catch-up; unknown means defer without config load, provider call, timing
+  reset or replay. The installed daily source does not perform that check.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
