@@ -1,9 +1,25 @@
 # Orchestration Stateboard (총괄)
 
-Updated Dec14 UTC. A=D:/thericher-v2/model-artifacts; M=D:/market_data.
+Updated Dec24 UTC. A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 Detailed contracts/history/debits: Git8b1db436/99af01f4 and immutable package APIs.
 
 ## Company Reality
+
+Dec24 ready/owned/due: H20 original custody remains unknown. First choice is a
+current exact read under positive relevant-writer exclusion. Close the
+unclassified actor under the existing proof, or qualify effective write
+denial for that capture; do not infer closure from identity, signature or
+samples. In parallel keep the existing nightly recovery (Dec24 14:50 UTC)
+and the distinct Dec29/30 Data comparison moving. The first proposed Data
+visit overlaps the registered intraday-head 06:20 KST task's allowed run
+window; bind actual availability and the common token gate, not a sleep or
+second writer. The existing fixed20 task is unchanged. January needs its
+own MODP1 basis and owner evidence; no GPU fit was predeclared. Reversible
+improvement: preserve the native phase/reason in the next nightly diagnostic
+release rather than treat `exact_cycle_advanced` as progress or cut required
+observations. Exact observations and Claude challenge are in HANDOFF.md.
+
+### Historic Readbacks
 
 Dec14 resumed from the elapsed windows. Data independently verified the Nov27
 READY metadata, not its payload. No qualified Nov30 or Dec3/Dec4 publication.

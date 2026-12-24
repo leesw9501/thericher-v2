@@ -18,6 +18,12 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   72 GET starts and one token POST; no BUY/SELL/cancel POST starts in this run.
   This does not prove earlier order state, exact fills, owned inventory, fees,
   settlement or net PnL. Do not substitute orders or change the shared basis.
+  Source check: the portfolio cycle returns `exact_leg_advanced` after a
+  nonterminal leg invocation without projecting the native result. The daily
+  session maps it to `exact_cycle_advanced`; neither label proves a transition.
+  Do not cut reconciliation visits based on it. For a successor diagnostic,
+  use the already-returned allowlisted native phase/reason (no additional
+  broker query) and update its exact receipt reader in the same release.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -40,6 +46,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   A match can only show same-session agreement and no revision observed
   through the tested cutoff. No January admission, slot substitution or old
   H3 target read. Only prepare the two daily visits with fresh scoped owners.
+  The pure `comparison.py` in that package (SHA256
+  `81510bf6aa0d1a693d7dfe651fdc50370540a4b24ab77ca4c28a41404f75c587`)
+  passed six invented cases: exact match, drift, missing/duplicate minute,
+  invalid decimal and missing route. It uses exact native OHLC fields and
+  requires all 390 regular labels per route. Its caller must independently
+  bind exact sources, cutoffs and closure. First proposed visit overlaps the
+  existing 06:20 KST intraday-head task's allowed run window (not proven
+  concurrent). Establish scoped availability under the existing gate before
+  dispatch; do not move the prebound cutoff or retry a missed measurement.
 
 ## Dec24 H20 Reconciliation
 
@@ -95,6 +110,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   is a signed crash handler, not evidence of writes; its token did not
   establish AppContainer isolation. The separate protected host callback and positive current
   writer exclusion remain required before an actual read.
+- Claude advisory: withhold without actual write exclusion.
+  `A/execution/h20-current-admission-probe-20261224-v1/CLAUDE-WRITER-EXCLUSION.json`
+  SHA256 `b3065ee7a07809b20228e91e68e40ce75e70eb6356462a4663bbd7c08d6ea365`.
+  A separate process identity alone does not isolate the original custody.
+  Either positively close the unresolved actor and hold the qualified
+  writer boundary, or establish effective write denial over the original
+  objects and aliases throughout capture. Do not migrate custody or change
+  its ACLs merely to read it; neither alternative has been admitted.
 - Data and Engine Research reviewed separate future inputs. Dec21 was part
   of the old block, not a new comparison. A successor candidate is a fresh
   Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
