@@ -381,12 +381,29 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   would permit the cross-collector overlap this change fixes. Keep one
   paired exclusion and finish exact positive recovery before cutover; do
   not reclaim by elapsed time or block independent research/Paper work.
+  `head-lease-recovery-r1/RESULT.json` SHA256
+  `c2d6282689e5b5b19cdf034e56bef894dbb946028a6f71fc34d0fdf39e71bc8a`
+  verifies one recoverable gap: after a durable owner-bound close and before
+  lease release. An inert native Job and Docker run retained the marker on
+  purpose; a separate read confirmed both original process identities gone,
+  matching daemon/CID/nonce absence and stable marker/attempt bytes.
+  Missing/ambiguous evidence, live actor or remaining container withheld.
+  The reader cannot remove a lease. A pre-close crash without positive
+  retained evidence remains unresolved, not an age-based recovery.
   Daily `technical-r11/SOURCE.json` SHA256
   `6e5da4a774f889cfc98b5abbdad222ee65e5f115494d6fea5758c9f7a2a9952a`
   joins the native direct owner to the prebound 06:40 slot/session for
   `protected_main`; 103 pins verified. Wrong slot/as-of/action/PID/birth and
   instance drift refused in the native/synthetic check. The direct image is
   the versioned CPython `pythonw.exe`, not the unversioned junction.
+  Daily `technical-r12/SOURCE.json` SHA256
+  `6dd91e4e512443ecd9fb5078c6ee6a086e9f5585284f25bb64921279ff53f857`
+  wires the staged direct CLI to the protected daily authority, exact owner
+  profile and shared pair record. All 114 pins verified. Old r1 action,
+  absent enrollment, old pair and daily-only rebind refused before owner or
+  config access. The required sidecars were not provisioned; no Task started
+  and no action changed. Head direct wiring and actual paired enrollment
+  remain separate prerequisites.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
