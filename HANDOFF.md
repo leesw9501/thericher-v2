@@ -308,6 +308,20 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   The staged host adapter supplies only the market-data app pair after lock
   acquisition. Its verify mode read no private config. The final protected
   action/source join and exact relevant writer closure are still needed.
+  `head-profile-scope-r1/RESULT.json` SHA256
+  `781d8efce5d99f6d04b2320973822f7241ec2e67e815fdd14703a3f3f98eabae`
+  separates the existing post-capture helpers: six network-disabled services
+  take no Paper values; the two existing prospective Paper services require
+  exact scoped admission and no command override before loading their four
+  Paper values. Explicit `.env.example` replaces implicit dotenv in both.
+  Native PowerShell accepted the proper callback and refused a wrong service.
+  No actual helper was executed; the protected callbacks remain uninstalled.
+  Daily `technical-r8/SOURCE.json` SHA256
+  `90123211a6a7aad0a6783fe0e8cac0de27edbd25649942cdc42db466d74a5c8a`
+  checked 92 pins, the same prepared root identity, and exact 06:40 action,
+  source, live process/birth and session binding on invented inputs. The
+  r8 rejects the installed r1 binding and unbound production CLI; no
+  Scheduler reader or production worker handoff is enrolled.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
@@ -405,6 +419,9 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   is a signed crash handler, not evidence of writes; its token did not
   establish AppContainer isolation. The separate protected host callback and positive current
   writer exclusion remain required before an actual read.
+  At the Dec24 13:24 UTC resume, the exact prior CIM creation-time and
+  command digest still matched one live unresolved actor. No custody read
+  was admitted; the other unavailable PIDs do not prove writer exclusion.
 - Claude advisory: withhold without actual write exclusion.
   `A/execution/h20-current-admission-probe-20261224-v1/CLAUDE-WRITER-EXCLUSION.json`
   SHA256 `b3065ee7a07809b20228e91e68e40ce75e70eb6356462a4663bbd7c08d6ea365`.
@@ -445,6 +462,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   republish withheld. The clock was mapped for the invented fixture; there
   was no actual forecast, isolation admission or schedule. Next bind the
   actual host and Jan4 producer closure; no new fit is needed.
+  The staged Jan4 producer now has its own host witness:
+  `A/research/h3-jan4-producer-host-witness-20270104-v1/invented-once/RESULT.json`
+  SHA256 `b2ea4c4f4bc6b6d70be3f3ee886a0b9f7a8213556a6c8acb861b1c71060ef8de`.
+  The real H123 publisher produced invented READY, and the unchanged Jan5
+  reader accepted 17 rows through exact process/result/READY binding. Clock
+  mapping was fixture-only; wrong argv, result, basis or READY, late/nonzero exit,
+  and duplicate closure withheld. The actual regular-session basis and
+  collector/owner admission remain unobserved. No protected input or fit.
   The tracked Jan4 attachment
   binds basis and source to its READY and returned result digest. Jan5 now
   joins that digest with a separate exact successful owner closure before
