@@ -117,10 +117,17 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   different stock manifest. Five invented supervisor cases covered absent,
   stale and wrong-body binding, valid no-API verification, and partial
   no-retry. No child, provider or replay; input hashes stable and scratch
-  removed. Before activation tighten JSON type/duplicate-key validation and
-  still prove the predecessor and overlapping collector closure. Claude
+  removed. R4 addresses the remaining JSON type/duplicate-key issue below;
+  predecessor and overlapping collector closure are still unproven. Claude
   advisory `CLAUDE-SPY-RESTART-VERDICT-20261224.json`, SHA256
   `34b2d053241f9c3bac7f323549efcc9d299eaad5e19df1a0940b5697b0f47e7d`.
+  The separate `technical-r4/SOURCE.json` SHA256
+  `67c10fa1d61caa0c7a0c67194fd1ba57e0a3e5478686cdee82cc0fc53b98d088`
+  supersedes r3 for that JSON check only, with all 81 source pins verified.
+  Duplicate keys, boolean/integer type mismatch, NaN and overflow refused;
+  a correctly indented historical binding passed without a replay or input
+  write. Actual launch remains refused and both original data roots are
+  unchanged. This does not establish predecessor or collector closure.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
@@ -161,6 +168,13 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   still hashes to `6def447e9bd1c1cee0f6d6caa8af61c50a32dbe8964041b207c34c09a2fdef0c`,
   matching the historical attestation. The pinned public envelope reader
   withheld at its result-to-source check; that is not a financial result.
+  A separate source-safe recheck matched the inner runtime-r4 source and
+  `CLOSED.json` links, but the publisher pin
+  `ac733e04446057f0e9a0558e1431e2be2971acd70298ef9a99fd0f54c9fcf8ae`
+  matched none of the retained parent source manifests in the three
+  original reader roots. Do not substitute the current manifest for those
+  bytes. The historical attempt, acceptance, fill, inventory and terminal
+  fields remain unknown; this read did not open custody.
 - Dec1 exit and readout still have no recorded Scheduler start. No project
   Scheduler instance was reported running and Docker listed only the web
   service at inspection. Neither observation proves relevant writer closure.
