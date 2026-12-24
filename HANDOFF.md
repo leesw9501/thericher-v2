@@ -629,6 +629,18 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   direct Windows isolation probe. Actual Jan4 closure, exact RO guest input
   and model mapping, January-specific seal binding and protected host
   ownership are still required; no runtime or schedule was installed.
+  The January attachment now binds the native Jan4 owner closure and READY
+  to four exact read-only input leaves and the pinned parser without rewriting
+  Windows receipts. It verifies the held seal digest without releasing
+  scores; after release the original Jan5 reader accepted 17 invented rows
+  and the fixture refused ten crossed, incomplete or early cases.
+  `A/research/h3-jan5-exact-input-map-seal-20270105-v1/metadata-once/RESULT.json`
+  SHA256 `5726f10e84602356fbb887df9f2eea8f922e9db5584d70ac079b08f1f11c5a76`.
+  No numeric input payload, model or target was opened. The attachment is not
+  a protected host launcher. The existing fixed20 Jan4 minute capture is
+  due at 21:50 UTC, too late for Jan4 READY by 21:45 and not the required
+  MODP1 prefix. Do not use it as a substitute for scoped Jan4 owner and
+  regular-session basis evidence.
 
 ## Dec14 Runtime Readback
 
