@@ -129,6 +129,16 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   distribution of typical revisions or evidence of current-day finality.
   `A/data/current-kis-daily-adjustment-basis-20261102-v1/MEASURED-WITNESSES.json`
   SHA256 `535c6f22c1b9cccc5bcaf725bad100c448d9b67f28143c551b7bec0b16a2483c`.
+  A DEV-only reread using the exact historical parser found all 99 adjacent
+  PG simple close returns differed, but none by 1 bp or more, none changed
+  sign, and all paired rounding intervals overlapped.
+  `A/data/current-kis-daily-adjustment-basis-20261102-v1-pg-return-sensitivity-dev-v1/RESULT.json`
+  SHA256 `2b1633e115804ce6f05dba8667fad07635d35612eaf0a86a8374909291539dbd`.
+  Separately, the existing Oct16 minute-to-daily receipt had 20 comparable
+  routes; of the three matching on close, two failed at least one O/H/L
+  field, both exactly and at the receipt's representational tolerance.
+  This counts retained flags only. Neither result qualifies full H123
+  features, other dates, provider finality or execution targets.
   The still-installed fixed20 owner and its pinned calendar resolve Dec24
   to 210 regular labels and Dec28 to 390; this is planning, not capture.
   The exact Dec23 fixed20 runtime result has no terminal reference. Its

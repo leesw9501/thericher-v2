@@ -52,6 +52,9 @@ The Jan4 owner needs independent basis/finality evidence before its first
 capture. No staged path presently provides it in time. The inert Jan5 host
 cross-check cannot supply it; leave the frozen comparison unmeasured. See
 HANDOFF.md for the evidence and the separate as-observed alternative.
+The matched PG historical revisions changed no adjacent close return by
+1 bp or more, but neither that nor close-only minute parity checks H123's
+open/high/low, ATR, RSI, market context or final decision support.
 The joined path passed with invented data, including the original H123
 transform/parser on invented Jan4 pages. Next bind actual protected owners
 and exact source/root/process witnesses. KIS's [official API workbook](https://apiportal.koreainvestment.com/files/download/apiCollection/API_COLLECTION)
