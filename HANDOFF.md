@@ -52,6 +52,13 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   `source-inventory.json` file SHA256
   `d16cfb3e479e40fbaa22c51f15911aadfef358b305dd17f7ccf784d376b3127b`.
   The readback did not load the launcher, private settings or broker client.
+  The same package's `cutover-preflight/SOURCE-PROFILE-RESULT.json`
+  SHA256 `c83fb00252091c1f460cfd088ca57c1412ab266d923268cef9e26f960cdad51a`
+  binds the staged driver and quiet launcher to the candidate image.
+  The original independent reader's full source check verified that profile
+  and its ten pending categories. There is no runtime authority, deployment
+  record or installed action at this path. The historical reader continues
+  to use its original immutable profile.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -82,6 +89,19 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   release, SHA256 `e6ffba0ee94625931e82c652211c606c4ab191a98bb397ba68d68b3aca000961`,
   joins both replacements to the exact parent. All 75 effective pins
   matched; altered parent and SDK pins refused. It is not a launch input.
+  Future activation must account for a same-date consumed/pending cursor
+  under the older predecessor NAS100 root, not only the technical-r1 root.
+  An interrupted publication can also leave the stock pointer without its
+  accepted-SPY context binding; do not call that fully verified or replay it.
+  Claude advisory: `technical-r2/CLAUDE-VERDICT.json`, SHA256
+  `b750dd2a55ac33057e0931cfcfc084499b74fb7d0e0dc68cf4dac9c7ce33d1be`.
+  Uninstalled `technical-r2/SOURCE.json`, SHA256
+  `6e044349908b25b245c6f7fe7541a8d8dab8a83fe2174d624f2d54c451d84701`,
+  verified 79 pins. It keeps actual evidence under technical-r1 and native
+  fixtures under technical-r2. Supervisor and direct worker refused actual
+  mode before runtime/config I/O. An isolated invented same-date unclear
+  closure and held-lease case did not launch, overwrite or resume. This
+  does not discharge either cross-root or accepted-SPY publication issue.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
