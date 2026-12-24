@@ -79,6 +79,17 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   settled cash and net PnL. To close the latter require documented Paper
   accounting evidence that can be joined to the owned fills; no claim that
   those two real-only endpoints can supply it.
+  Optional cost comparison with the H3 assumption:
+  `A/execution/nightly-pending-visit-diagnostic-20261224-v1/modeled_cost_readout.py`,
+  SHA256 `66715f88d91bba71eb1b90d36220dc2529fd9ee2cde4dd0e58ec94d89b578b13`.
+  It projects a 25 bp-per-side modeled sign from one positively attributed,
+  closed-flat owner with exact buy/sell totals, not an open or pending owner.
+  Eight invented cases and Ruff passed, including a sign flip and exact
+  break-even. Not hooked to the scheduler or private custody; charged fees,
+  settled cash and booked net PnL stay unknown. KIS [HTS export help](https://securities.koreainvestment.com/pro_help/7451.html)
+  describes transaction exports in general, not support for the virtual
+  overseas account. Confirm availability and exact order join before using
+  any operator-supplied statement; never ingest a real-account export.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -150,6 +161,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   secondary can lag; this is not a transaction over two files. A correct
   historical indented binding was reused byte-for-byte. Actual entry still
   refuses before config or runtime I/O; no owner, schedule or data roots changed.
+  The predecessor was registered, then replaced before its next scheduled
+  run. Exact transition `A/infra/daily100-spy-context-action-upgrade-preparation-20261029-v1/PARENT-FRESH-PROOF-01.json`
+  SHA256 `45861d84ea48672f5f6d5d480c66419cefcfac31744f3af4e984bc396dc87850`
+  records scoped closure at the Oct29 switch, not a never-registered
+  assertion or current collector exclusion. It did not inspect dated
+  predecessor cursors. Current Scheduler still points to technical-r1
+  source `61a9e508...` with the unchanged 06:40 KST next slot. A new
+  repin needs fresh exact owner closure and the original scoped gates;
+  preserve any unknown predecessor debit.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
