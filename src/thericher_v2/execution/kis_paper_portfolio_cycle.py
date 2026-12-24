@@ -45,6 +45,7 @@ class KisPaperPortfolioCycleOutcome:
     stage: str
     leg_count: int = 0
     cycle_ref: str | None = None
+    leg_observation: str | None = None
 
     def safe_payload(self):
         return dict(
@@ -55,6 +56,46 @@ class KisPaperPortfolioCycleOutcome:
             leg_count=self.leg_count,
             limitation="gross_owned_basis_not_fees_settlement_or_profit",
         )
+
+
+_LEG_PHASE_OBSERVATIONS = {
+    "submission_started": "pending_submit_unresolved",
+    "outcome_unknown": "pending_submit_unresolved",
+    "rejected": "pending_rejection_recorded",
+    "cancel_started": "pending_cancel_reconciliation",
+    "cancelled": "pending_cancel_reconciliation",
+}
+_PRE_SUBMIT_OBSERVATIONS = {
+    "matching_open_order": "pending_pre_submit_reconciliation",
+    "reconciliation_unavailable": "pending_pre_submit_reconciliation",
+    "reconciliation_unresolved": "pending_pre_submit_reconciliation",
+    "owned_intent_conflict": "pending_pre_submit_reconciliation",
+    "intent_expired": "pending_pre_submit_control",
+    "session_closed": "pending_pre_submit_control",
+    "emergency_stop_new_orders": "pending_pre_submit_control",
+    "pause_buys_active": "pending_pre_submit_control",
+    "pause_sells_active": "pending_pre_submit_control",
+}
+LEG_OBSERVATIONS = frozenset(
+    (*_LEG_PHASE_OBSERVATIONS.values(), *_PRE_SUBMIT_OBSERVATIONS.values(),
+     "pending_intent_recorded", "pending_order_acknowledged", "pending_order_recovered",
+     "pending_expiry_reconciliation")
+)
+
+
+def _leg_observation(result: canary.KisPaperCanaryOutcome | None) -> str | None:
+    """Project the retained phase, never a wire action or fill in this visit."""
+    if type(result) is not canary.KisPaperCanaryOutcome:
+        return None
+    if result.phase == "intent_recorded":
+        return _PRE_SUBMIT_OBSERVATIONS.get(result.reason_code, "pending_intent_recorded")
+    if result.phase == "submitted":
+        if result.submit_response_category == "acknowledged_order_reference":
+            return "pending_order_acknowledged"
+        if result.submit_response_category in canary._IDLESS_RECOVERABLE_SUBMIT_CATEGORIES:
+            return "pending_order_recovered"
+        return "pending_submit_unresolved"
+    return _LEG_PHASE_OBSERVATIONS.get(result.phase)
 
 
 @contextmanager
@@ -348,14 +389,15 @@ def _step(root, stage, side, paths, client, clock):
             proofs = _expired_leg(root, stage, intent, client, clock)
             _reconcile_stage(root, binding, plan, paths, clock, proofs)
             return KisPaperPortfolioCycleOutcome(
-                "pending", "exact_leg_advanced", side, len(intents)
+                "pending", "exact_leg_advanced", side, len(intents),
+                leg_observation="pending_expiry_reconciliation",
             )
         operation = (
             execution.execute_kis_paper_portfolio_sell
             if side == "sell"
             else execution.execute_kis_paper_portfolio_buy
         )
-        operation(
+        result = operation(
             proof=_proof(root, binding, plan, intent),
             state_root=root,
             client=client,
@@ -363,7 +405,10 @@ def _step(root, stage, side, paths, client, clock):
             execute=True,
             **paths,
         )
-        return KisPaperPortfolioCycleOutcome("pending", "exact_leg_advanced", side, len(intents))
+        return KisPaperPortfolioCycleOutcome(
+            "pending", "exact_leg_advanced", side, len(intents),
+            leg_observation=_leg_observation(result),
+        )
     result = _reconcile_stage(root, binding, plan, paths, clock)
     _check(result.status == "reconciled", "cycle_terminal_unproven")
     if not all(

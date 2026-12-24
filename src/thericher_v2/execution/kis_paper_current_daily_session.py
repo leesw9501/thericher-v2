@@ -24,6 +24,7 @@ from .kis_paper_session import is_us_equity_regular_session_window
 from .kis_readonly import KIS_PAPER_BASE_URL, KisPaperConfig, KisPaperReadOnlyError
 
 POINTER = ".current_daily_portfolio.json"
+PENDING_REASONS = cycle.LEG_OBSERVATIONS | {"exact_cycle_advanced"}
 _NATIVE_KEYS = frozenset((
     "session_id", "input_ref", "control_ref", "weights_by_symbol",
     "covariance_by_symbol", "target_as_of",
@@ -834,9 +835,14 @@ def run_kis_paper_current_daily_session(
                 return CurrentDailySessionOutcome(
                     "unavailable", reason or "native_recovery_required",
                 )
-            return CurrentDailySessionOutcome(result.status, {
-                "pending": "exact_cycle_advanced", "complete": "exact_cycle_complete",
-            }[result.status])
+            if result.status == "pending":
+                reason = result.leg_observation
+                return CurrentDailySessionOutcome(
+                    "pending", reason if type(reason) is str and reason in PENDING_REASONS
+                    else "exact_cycle_advanced",
+                )
+            _check(result.status == "complete")
+            return CurrentDailySessionOutcome("complete", "exact_cycle_complete")
     except Exception as error:
         reason = _failure_reason(error)
         if reason is None:

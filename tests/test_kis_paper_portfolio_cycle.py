@@ -155,11 +155,26 @@ def test_no_delta(call):
     assert first.cycle_ref not in json.dumps(first.safe_payload()) + repr(first)
 
 
+@pytest.mark.parametrize("category", ["success_order_reference_missing", "success_output_missing"])
+def test_idless_submit_distinguishes_unknown_from_recovered(tmp_path, category):
+    outcome = canary.KisPaperCanaryOutcome(
+        run_id="synthetic-visit", phase="outcome_unknown", reason_code="submit_response_incomplete",
+        evidence_path=tmp_path / "evidence.json", runtime_path=tmp_path / "runtime.json",
+        paper_account_snapshot_path=tmp_path / "snapshot.json",
+        reconciliation=canary._unavailable_reconciliation(),
+        submit_response_category=category,
+    )
+    assert cycle._leg_observation(outcome) == "pending_submit_unresolved"
+    retained = replace(outcome, phase="submitted", reason_code="reconciliation_clean")
+    assert cycle._leg_observation(retained) == "pending_order_recovered"
+
+
 def test_sell_fresh_funds_buy(call):
     mixed(call)
     original = budget._load_binding(call["state_root"])
     first = advance(call)
     assert (first.status, first.stage) == ("pending", "sell")
+    assert first.leg_observation == "pending_order_acknowledged"
     assert [(i.side, i.symbol, i.quantity) for i in call["client"].submits] == [
         ("sell", "SPY", D(2))
     ]
@@ -192,6 +207,9 @@ def test_partial_or_unknown_never_funds_buy(call, monkeypatch, unknown):
     mixed(call)
     call["client"].partial, call["client"].unknown = True, unknown
     first = advance(call)
+    assert first.leg_observation == (
+        "pending_submit_unresolved" if unknown else "pending_order_acknowledged"
+    )
     cancels = []
 
     def refuse_exact_cancel(intent, *, broker_order_id):

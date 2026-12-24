@@ -259,6 +259,12 @@ def test_host_failure_reasons_exactly_match_native_allowlisted_mappings():
     assert w.SAFE_REASONS == set().union(*w.STATUS_REASONS.values(), {"execution_not_requested"})
 
 
+def test_pending_reasons_cover_native_projection():
+    from thericher_v2.execution.kis_paper_current_daily_session import PENDING_REASONS
+
+    assert w.STATUS_REASONS["pending"] == PENDING_REASONS
+
+
 @pytest.mark.parametrize(
     "allowed,reason",
     [

@@ -49,7 +49,19 @@ SAFE_KEYS = frozenset(
 )
 STATUS_REASONS = {
     "complete": {"exact_cycle_complete", "already_completed"},
-    "pending": {"exact_cycle_advanced"},
+    # The offline receipt reader extracts this literal without importing worker code.
+    "pending": {
+        "exact_cycle_advanced",
+        "pending_submit_unresolved",
+        "pending_rejection_recorded",
+        "pending_cancel_reconciliation",
+        "pending_pre_submit_reconciliation",
+        "pending_pre_submit_control",
+        "pending_intent_recorded",
+        "pending_order_acknowledged",
+        "pending_order_recovered",
+        "pending_expiry_reconciliation",
+    },
     "no_intent": {"current_input_unavailable", "terminal_cycle_incomplete"},
     "unavailable": {
         "native_recovery_required",

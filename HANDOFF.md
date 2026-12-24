@@ -24,6 +24,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   Do not cut reconciliation visits based on it. For a successor diagnostic,
   use the already-returned allowlisted native phase/reason (no additional
   broker query) and update its exact receipt reader in the same release.
+  The tracked successor now projects retained intent/control, unresolved
+  submission, direct acknowledgement, exact order-link recovery, rejection
+  and cancellation/expiry work as bounded pending reasons. It does not
+  change visit pacing, state, risk or wire requests. Original frozen AST
+  extraction accepted all ten successor reasons, including the legacy label.
+  The installed Oct17 profile is unchanged. The pinned worker, host validator
+  and reader profile must qualify together on the deployed source tree; do
+  not overlay unrelated custody changes or assume old parsers can roll back
+  after newer `plan_quote`/stock-owner records have been written.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -55,6 +64,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   existing 06:20 KST intraday-head task's allowed run window (not proven
   concurrent). Establish scoped availability under the existing gate before
   dispatch; do not move the prebound cutoff or retry a missed measurement.
+  `capture_adapter.py` in the same package (SHA256
+  `d7481f6e08f5d0c1ff97698e2716d38e52720aaf2f27b49d4c93a17bbe4098b3`)
+  reuses the native Data session with two GETs, one token POST, no retries
+  per visit and the existing 300-second token gate. Synthetic native request
+  and token deferral passed; independent checks matched the exact prebind
+  and rejected both out-of-window clocks and both unready-owner cases
+  before reaching the loader. It has no standalone launch path. The
+  protected launcher, scoped availability and closure remain unqualified.
 
 ## Dec24 H20 Reconciliation
 

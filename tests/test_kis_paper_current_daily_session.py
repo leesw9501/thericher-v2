@@ -201,7 +201,17 @@ def test_real_native_crash_after_journal_preserves_intent_before_wire(session, m
     assert not args["client"].wire and record(session)["context"] == frozen["context"]
 
 
-def test_pending_persists_initial_before_native_and_resumes_without_data(session, monkeypatch):
+@pytest.mark.parametrize(
+    "leg_observation, reason",
+    [
+        (None, "exact_cycle_advanced"),
+        ("pending_pre_submit_reconciliation", "pending_pre_submit_reconciliation"),
+        ("SYN-unclassified-private-value", "exact_cycle_advanced"),
+    ],
+)
+def test_pending_persists_initial_before_native_and_resumes_without_data(
+    session, monkeypatch, leg_observation, reason,
+):
     args, _, loads = session
     original = daily.budget._load_binding(args["state_root"])
     calls = []
@@ -213,16 +223,19 @@ def test_pending_persists_initial_before_native_and_resumes_without_data(session
         )
         calls.append(kwargs)
         return daily.cycle.KisPaperPortfolioCycleOutcome(
-            "pending", "exact_leg_advanced", "buy", cycle_ref=REF
+            "pending", "exact_leg_advanced", "buy", cycle_ref=REF,
+            leg_observation=leg_observation,
         )
 
     monkeypatch.setattr(daily.cycle, "advance_kis_paper_portfolio_cycle", native)
-    assert daily.run_kis_paper_current_daily_session(**args).status == "pending"
+    result = daily.run_kis_paper_current_daily_session(**args)
+    assert (result.status, result.reason) == ("pending", reason)
     frozen = copy.deepcopy(record(session))
     args["data_loader"] = fail
     monkeypatch.setattr(daily.budget, "_load_binding", fail)
     args["client"].now += timedelta(days=1)
-    assert daily.run_kis_paper_current_daily_session(**args).status == "pending"
+    result = daily.run_kis_paper_current_daily_session(**args)
+    assert (result.status, result.reason) == ("pending", reason)
     assert len(loads) == 1 and record(session) == frozen
     assert calls[1]["expected_cycle_ref"] == REF
     for key in (
