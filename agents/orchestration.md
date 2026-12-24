@@ -17,7 +17,10 @@ second writer. The existing fixed20 task is unchanged. January needs its
 own MODP1 basis and owner evidence; no GPU fit was predeclared. Reversible
 improvement: preserve the native phase/reason in the next nightly diagnostic
 release rather than treat `exact_cycle_advanced` as progress or cut required
-observations. Exact observations and Claude challenge are in HANDOFF.md.
+observations. Invented restart parity is now verified; defer cutover without
+held exact owner closure. Data's r6 child join and head's staged lease guard
+passed independently; prepare one paired protected launcher contract, not a
+partial cutover. Exact observations and Claude challenge are in HANDOFF.md.
 
 ### Historic Readbacks
 

@@ -66,7 +66,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   in the existing action's arguments; four triggers and every other field
   remain unchanged. Reversal restores the original bytes. No definition was
   registered. Zero Scheduler instances at the check do not prove current
-  original-process/descendant/container or shared-writer closure.
+  original-process/descendant/container or shared-writer closure. The exact
+  installed Oct17 and candidate sources also passed a side-by-side invented
+  pending-submit restart: the same unresolved result, one stub reconciliation,
+  no submit/cancel, and identical persisted pointer, budget and journal bytes.
+  Only the diagnostic changed to `pending_submit_unresolved`.
+  `A/execution/nightly-pending-visit-diagnostic-20261224-v1/restart-parity/RESULT.json`
+  SHA256 `3749e908edd6d867980e2c4898b54d06f1b3ece149f9d3773a2283afeebadc7f`.
+  This reduces rollback uncertainty from the delta, not from existing shared
+  custody records that may already be incompatible with Oct17.
   Accounting capability: the pinned [official KIS workbook](https://apiportal.koreainvestment.com/files/download/apiCollection/API_COLLECTION)
   marks overseas period profit and settlement-date balance as unsupported
   for virtual accounts. Its separate Paper order/fill history is supported,
@@ -231,6 +239,24 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   of any installed action. Missing or ambiguous events cannot release the
   shared lease. In the current head source the binding belongs on the
   `session-capture` call, not output readers.
+  Staged `head_capture_lease.py` SHA256
+  `c2fcc4b60df9a3880ee8683a40f4e0706b4aac229e50ec62017a54e372a03b7f`
+  claims the host lease before Compose starts, records owner and actual CLI
+  PID/creation time, and keeps stdout on the existing payload path. Release
+  needs the exact container lifecycle and an independent native descendant
+  closure callback. `HEAD-CAPTURE-NATIVE-FIXTURE.json` SHA256
+  `bffca92e13052459cff57176da3604301fdf3b83284d46998a991f487b8c4f73`
+  demonstrates release with invented admission, and retention with missing
+  events or withheld descendant admission, using actual inert Compose runs.
+  The fixture does not establish the real host callback. Bind that callback
+  and the NAS100 supervisor's exact native child closure before cutover.
+  NAS100 `technical-r6/SOURCE.json` SHA256
+  `7fe1662b53fd500251edb7dc919bcbe6e65b61b5c373822382ec78da530a9154`
+  now joins the quiet launcher's actual child handle PID/creation time to
+  `WORKER-OWNER` before reading `WORKER-RESULT`. An invented direct child
+  passed; a grandchild claim and wrong birth both withheld. All 84 source
+  pins verified and production entries remain inert. This is a staged
+  identity join, not shared-lease adoption or a new collector deployment.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no

@@ -1,7 +1,14 @@
 # Data Stateboard (시장데이터)
 
-Updated 2026-11-26.
+Updated 2026-12-24.
 A=D:/thericher-v2/model-artifacts; M=D:/market_data.
+
+The 00:29 KST installed intraday collector is unchanged and awaits its first
+scheduled runtime on the token-gate image. For the later NAS100+SPY candidate,
+`technical-r6` now joins exact quiet-child PID/birth to the worker marker;
+the head guard preserves its lease when Compose closure is incomplete.
+Both are staged only. Bind the same protected lease and actual descendant
+closure across both launchers before cutover. Exact evidence: HANDOFF.md.
 
 Comparable Nov6 MODP1 actual: 19/19 first pages in 41.08s, one token POST,
 zero recoveries and owner release; 1,140 known rows. Host wall to receipt
