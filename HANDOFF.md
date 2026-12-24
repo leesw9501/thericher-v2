@@ -6,6 +6,41 @@ A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 History/contracts/debits: Git8b1db436/99af01f4 and immutable external APIs.
 This is working memory for the engine/Paper loop, not another evidence registry.
 
+## Dec24 Existing Paper And Data Readback
+
+- The existing nightly Paper owner's Dec23 14:50 UTC opportunity produced a
+  validated source/time-bound launch-to-host receipt, not a Scheduler-exit
+  inference. Exact host `A/execution/current-daily-portfolio-dispatch-v1/20261223T145139696050Z.json`
+  SHA256 `f7bca5f07b23667ecb48db0d9100e98774cf9c1359613c1334cf228e147725b3`;
+  launch `A/execution/nightly-typed-recovery-deployment-20261017-v1/scheduled-launch/20261223T145139728035Z.json`
+  SHA256 `105db337d28ca2c3dd6beb5c2335fc8e59435ff84a3b91caa7281a4405ca977d`.
+  All 12 recorded visits returned `pending/exact_cycle_advanced`. There were
+  72 GET starts and one token POST; no BUY/SELL/cancel POST starts in this run.
+  This does not prove earlier order state, exact fills, owned inventory, fees,
+  settlement or net PnL. Do not substitute orders or change the shared basis.
+  The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
+  within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
+  Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
+  after the window. No manual invocation or schedule edit.
+- Existing fixed20 postclose Data reported Dec23 complete (80 accepted GETs,
+  one token POST, no retries, PG and GOOGL each 390 RTH labels). Public result
+  `A/infra/current-rth-executable-spelling-recovery-20261020-v1/release-r1/runtime/runs/20261223T215014.644291Z/result.json`,
+  SHA256 `252c739131b29e1925eab228e11501267a4ac52a39b0246e78ad1939d87b86e3`.
+  Counts do not prove daily OHLC parity. The Oct16 PG row failed minute-to-
+  daily parity despite 390 labels, while GOOGL matched. See
+  `A/data/current20-oct16-d1-minute-consistency-20261017-v1/RESULTS.json`.
+  The later same-anchor PG MODP1 capture revised 100 shared OHLC rows; see
+  `A/data/current-kis-daily-adjustment-basis-20261102-v1/MEASURED-WITNESSES.json`.
+- Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
+  SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
+  It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
+  four same-anchor MODP1 daily GETs for PG/GOOGL across two cutoffs, with no
+  retry. The frozen minute owner's native planner independently resolved the
+  Dec29 regular session and 390 labels. No new data request or installation.
+  A match can only show same-session agreement and no revision observed
+  through the tested cutoff. No January admission, slot substitution or old
+  H3 target read. Only prepare the two daily visits with fresh scoped owners.
+
 ## Dec24 H20 Reconciliation
 
 - The original Nov2 entry stopped at `manual_lineage_unbound` before native
