@@ -218,6 +218,19 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   Scratch closed; network, custody and provider were not used.
   Claude verdict in that package, SHA256
   `26cb0b447041c91235fdc389cba5ccda3f72789902555c5478eeb1fa63d4f8a9`.
+  The same package's `check_compose_closure.ps1` (SHA256
+  `e185088a62a7b136918908c11cd76ae4325dd28ea5043ec6046231636da2313d`)
+  exercised the head runner's Compose `run --rm --no-deps --pull never`
+  form with a unique `--name` and invocation `--label`. The inert service
+  used the pinned image with `/bin/true`, no mounts and network disabled.
+  `COMPOSE-CLOSURE-FIXTURE.json` SHA256
+  `e0bb4c22713a2748b238d3061952ee53a269e0a6a51084da4552084e8cbf5ab1`
+  reports a single matching container ID across create/start/die/destroy,
+  with matching daemon ID and no residual label match. This demonstrates
+  normal Compose lifecycle observability, not daemon continuity or closure
+  of any installed action. Missing or ambiguous events cannot release the
+  shared lease. In the current head source the binding belongs on the
+  `session-capture` call, not output readers.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
