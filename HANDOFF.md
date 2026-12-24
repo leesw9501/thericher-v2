@@ -404,6 +404,27 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   config access. The required sidecars were not provisioned; no Task started
   and no action changed. Head direct wiring and actual paired enrollment
   remain separate prerequisites.
+  Daily `technical-r13/SOURCE.json` SHA256
+  `1e0e49fc5a47f1ad1f7a9319957ead4cffa8cd8d5d2bcd651797234a2ee23fcd`
+  adds the staged durable post-Job close join while the shared lease is held.
+  Its read-only classifier needs the exact worker and supervisor absent, the
+  exact source and marker, and both date leases absent. Invented interrupted
+  normal release qualified; missing or drifting evidence retained the claim.
+  r12 lacks that durable join and remains `KEEP_UNKNOWN` on recovery.
+  Head `head-direct-cli-r1/SOURCE.json` SHA256
+  `dfee521a919c51be2e3fa53ede38aeabe7976310f1605d444a5b158ec8050db3`
+  now assembles the direct bootstrap, independent authority/profile and pair
+  pins, two scoped PowerShell pipe requests, guarded capture and the existing
+  named profiles. It uses an explicit base Compose file and pinned capture
+  image. `head-direct-cli-r1/RESULT.json` SHA256
+  `bf498982a99db52f16b904f920232db9f94f72bcaab327aef77fb756b959574a`
+  verifies all 605 source pins via cold import, wrong-capture and pipe sequence
+  refusal, native PowerShell with nine invented profiles, immutable invocation
+  join, and real direct refusal (22) without enrollment. No provider call,
+  protected sidecar, task registration, or positive scheduled effect was
+  exercised. Next prepare exact paired Exec values/rollback against the
+  original readback and establish positive relevant-writer closure before any
+  action-only migration. Do not deploy one collector without the other.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
