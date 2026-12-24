@@ -289,6 +289,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   A marker-present read-only observer success at 15:27:09 was independently
   validated; timing corroborates contention, but the timing file has no
   writer identity. Only the exact receipts prove the recorded outcome.
+  The existing 16:27 UTC observer also returned `complete` and read-only,
+  no submit capability, at 16:27:08.979268. The exact offline reader
+  validated its bridge binding; the stable shared timing mark was
+  16:27:03.796638. `A/execution/kis-paper-snapshot-observer/20261224T162708979268Z-7b2fb94c-8c70-42a3-a72f-b54371efa19a-complete.json`
+  SHA256 `e32fed53971fbf2cff9133b267e333636069bf67cf1227e940369f774aedb159`.
+  This is marker-present provenance under an assumed-honest host, not
+  writer identity or cryptographic Scheduler origin (Operational logging
+  disabled); it does not predict the next slot.
   `ACTUAL-RECOVERY-FACTS.json` in the same directory, SHA256
   `9ba5d27110ab10b3bdee394590aed754ec650327557c982c41a7c6ea1082e1ea`.
   No replay, lock reset, provider finality, decision-time availability, or
@@ -366,6 +374,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   keep independent Job and exact daemon-side closure requirements.
   `A/data/head-calibration-shared-cache-lock-20261225-v1/CLAUDE-DUPLEX-SCOPE-20261224.json`
   SHA256 `935146c9868f1853fb0e01d4e42cc4d1d72ca000964223c3a58aa34585cd8fbd`.
+  The Data-only host exchange
+  `A/data/head-capture-only-owner-channel-20261224-v1/host_exchange.py`
+  (SHA256 `2ad1197938dfcf52c4d5bec393bd2ed9c5452f414a6160fdceac1042b79743cc`)
+  serves an existing exact attach, checks the host policy before every
+  ACK and sends no account packet. Invented OS pipes passed normal
+  exchange and refused host loss and premature EOF. The exact owned
+  launcher, live caller/lease, guest wiring and independent daemon closure
+  are still required. No KIS, container or task was started by this check.
   The capture-only native callable
   `A/data/head-capture-only-callable-20261225-v1/capture_only.py` SHA256
   `e0fd7db78694ba9dde9e4d496caed890ba3dc8eaa15aa7edac81b20410ed8f0a`
