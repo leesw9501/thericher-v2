@@ -33,6 +33,10 @@ KEYS = tuple(f"20261204|{i:02d}" for i in range(17))
 
 
 def _make_forward(members):
+    return _make_forward_for_keys(members, KEYS)
+
+
+def _make_forward_for_keys(members, cohort_keys):
     # The first-slot factory verifies all seven original byte pins and loads
     # the frozen statistics. Only the expected cohort keys differ for SELF.
     old60 = loader.make_nov30_h3_forward(**members)
@@ -46,7 +50,7 @@ def _make_forward(members):
             scores = old60(name, loader.OLD60_PIN, loader.FIT_SHA256, legacy)
             if tuple(scores) != _LOADER_KEYS:
                 raise ValueError("dec4_fixed_half_output_order")
-            return dict(zip(KEYS, scores.values(), strict=True))
+            return dict(zip(cohort_keys, scores.values(), strict=True))
         loader._check_arrays(legacy)
         values = loader._self_forward(
             inputs,
@@ -55,9 +59,9 @@ def _make_forward(members):
             members["input_adapter"],
             members["entry_io"],
             stats,
-            keys=KEYS,
+            keys=cohort_keys,
         )
-        return dict(zip(KEYS, values.tolist(), strict=True))
+        return dict(zip(cohort_keys, values.tolist(), strict=True))
 
     return forward
 

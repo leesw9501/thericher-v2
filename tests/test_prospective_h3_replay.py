@@ -12,12 +12,16 @@ from thericher_v2.research.prospective_h3_marks import (
     ProspectiveH3Marks,
     project_prospective_h3_marks,
 )
-from thericher_v2.research.prospective_h3_replay import replay_prospective_h3_cohort
+from thericher_v2.research.prospective_h3_replay import (
+    replay_jan5_h3_cohort,
+    replay_prospective_h3_cohort,
+)
 
 SYMBOLS = tuple(symbol for symbol, _ in NET25_H3_AXIS[:17])
 SESSIONS = (date(2026, 11, 30), date(2026, 12, 1), date(2026, 12, 2), date(2026, 12, 3))
 INTERVAL = H3Interval(SESSIONS[0], SESSIONS[-1])
 SIGNAL = (0.125, 0.0) + (-0.125,) * 15
+JAN5_SESSIONS = tuple(date(2027, 1, day) for day in (5, 6, 7, 8))
 
 
 def _row(first, other):
@@ -133,3 +137,39 @@ def test_real_projector_handoff_on_each_frozen_cohort(entry, expiry):
     result = _replay(marks, interval=interval)
     assert result.model.entry_notional == result.matched_gross_ew.entry_notional
     assert result.model.growth == result.matched_gross_ew.growth == -result.model.fees < 0
+
+
+def test_jan5_replay_is_separate_from_frozen_allowlist(marks):
+    jan5 = replace(marks, sessions=JAN5_SESSIONS)
+    interval = H3Interval(JAN5_SESSIONS[0], JAN5_SESSIONS[-1])
+    with pytest.raises(ValueError, match="^h3_replay_interval_invalid$"):
+        _replay(jan5, interval=interval)
+    for invalid in (marks, replace(jan5, sessions=JAN5_SESSIONS[:1] + JAN5_SESSIONS[2:])):
+        with pytest.raises(ValueError, match="^h3_replay_interval_invalid$"):
+            replay_jan5_h3_cohort(invalid, forecast_symbols=SYMBOLS, blend_scores=SIGNAL)
+
+    result = replay_jan5_h3_cohort(jan5, forecast_symbols=SYMBOLS, blend_scores=SIGNAL)
+    assert result == replace(_replay(marks), interval=interval)
+
+
+def test_jan5_no_signal_requires_all_scores_and_marks(marks):
+    jan5 = replace(marks, sessions=JAN5_SESSIONS)
+    scores = (Decimal("-0"), 0.0) + (-1.0,) * 15
+    result = replay_jan5_h3_cohort(jan5, forecast_symbols=SYMBOLS, blend_scores=scores)
+    assert result.status == "no_signal"
+    assert result.model == result.matched_gross_ew == result.cash
+
+    for invalid in (
+        replace(jan5, opens=jan5.opens[:-1]),
+        replace(jan5, closes=(jan5.closes[0][:-1], *jan5.closes[1:])),
+    ):
+        with pytest.raises(ValueError, match="^h3_replay_marks_invalid$"):
+            replay_jan5_h3_cohort(invalid, forecast_symbols=SYMBOLS, blend_scores=scores)
+    with pytest.raises(ValueError, match="^h3_replay_axis_invalid$"):
+        replay_jan5_h3_cohort(jan5, forecast_symbols=SYMBOLS[:-1], blend_scores=scores)
+    with pytest.raises(ValueError, match="^h3_replay_axis_invalid$"):
+        replay_jan5_h3_cohort(
+            replace(jan5, symbols=SYMBOLS[::-1]), forecast_symbols=SYMBOLS, blend_scores=scores
+        )
+    with pytest.raises(ValueError, match="^h3_replay_scores_invalid$"):
+        replay_jan5_h3_cohort(jan5, forecast_symbols=SYMBOLS, blend_scores=scores[:-1])

@@ -1,4 +1,4 @@
-"""Project target-only marks for the frozen five-cohort 50:50 H3 evaluation."""
+"""Project target-only marks for the frozen 50:50 H3 evaluations."""
 
 from dataclasses import dataclass, field
 from datetime import date
@@ -23,6 +23,8 @@ _FROZEN_INTERVALS = (
     H3Interval(date(2026, 12, 22), date(2026, 12, 28)),
 )
 _DECISION_SYMBOLS = tuple(symbol for symbol, _ in NET25_H3_AXIS[:17])
+_JAN5_SESSIONS = tuple(date(2027, 1, day) for day in (5, 6, 7, 8))
+_JAN5_INTERVAL = H3Interval(_JAN5_SESSIONS[0], _JAN5_SESSIONS[-1])
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,21 @@ def project_prospective_h3_marks(panel: H3DailyPanel, interval: H3Interval) -> P
     """
     if type(interval) is not H3Interval or interval not in _FROZEN_INTERVALS:
         raise ValueError("h3_marks_interval_invalid")
+    return _project_marks(panel, interval)
+
+
+def project_jan5_h3_marks(panel: H3DailyPanel) -> ProspectiveH3Marks:
+    """Project the fixed Jan 5-8 marks from an independently admitted MODP1 panel.
+
+    The caller proves capture provenance, same-session basis, finality and
+    authorized custody release; date and axis validation do not prove these.
+    """
+    return _project_marks(panel, _JAN5_INTERVAL, exact_sessions=_JAN5_SESSIONS)
+
+
+def _project_marks(
+    panel: H3DailyPanel, interval: H3Interval, *, exact_sessions: tuple[date, ...] | None = None
+) -> ProspectiveH3Marks:
     if (
         type(panel) is not H3DailyPanel
         or type(panel.plan) is not H3DailyPanelPlan
@@ -70,6 +87,8 @@ def project_prospective_h3_marks(panel: H3DailyPanel, interval: H3Interval) -> P
         raise ValueError("h3_marks_session_grid_invalid")
 
     target_sessions = sessions[-4:]
+    if exact_sessions is not None and target_sessions != exact_sessions:
+        raise ValueError("h3_marks_session_grid_invalid")
     rows = panel.rows[-4:]
     for day, row in zip(target_sessions, rows, strict=True):
         key = day.strftime("%Y%m%d")

@@ -30,6 +30,9 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   writable aliases across a stable network-disabled/RO capture. The generic
   Full17 census is diagnostic only; it cannot admit this capture. No current
   H20 caller is qualified yet.
+  A separate current COM read matched the original exit Task's registered XML,
+  definition XML and API7 ACL pins, with zero exact hidden-inclusive running
+  instances and no recorded start. This does not attest detached actors.
 - Data and Engine Research reviewed separate future inputs. Dec21 was part
   of the old block, not a new comparison. A successor candidate is a fresh
   Jan5-Jan8, 2027 fixed-half H3 cohort, descriptive only, with unchanged
@@ -37,8 +40,11 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   net growth, sampled drawdown and turnover. The Dec24 precommit in
   `agents/engine-research.md` freezes dates, windows, source pins, universe
   and missing-input behavior. Both calendars and native request shapes
-  checked; exact host/owner and runtime handoff bindings are still pending.
-  No task, fit, forecast or target read was performed.
+  checked. The Jan5 score bridge and Jan8 marks/replay entry points are now
+  implemented and tested on invented inputs. The existing pinned checkpoint
+  bytes produced one synthetic CPU forward per head. Jan4/Jan8 Data owners,
+  the seal/readout binding and MODP1 regular-session evidence are still needed.
+  No task, fit, actual forecast or target read was performed.
 
 ## Dec14 Runtime Readback
 

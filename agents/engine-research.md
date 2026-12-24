@@ -40,10 +40,15 @@ Calendar checked against [Nasdaq](https://www.nasdaq.com/market-activity/stock-m
 and [NYSE](https://www.nyse.com/trade/hours-calendars), and both pinned local
 calendars returned Jan4-8 14:30/21:00 UTC. Both real plan constructors returned
 the expected 19 native queries and 60-session input grid without network I/O.
-This freezes research choices only. No launcher, host/owner admission,
-capture, seal or evaluation exists for this cohort yet. Next bind distinct
-owners and exact handoff digests, then smoke the actual parser-to-replay path
-with invented rows; keep the original frozen dates and target custody intact.
+The Jan5 H123 score bridge executed both pinned CPU models once on invented
+arrays; the Jan8 native parser, marks projector and paired replay passed with
+invented MODP1 pages. The old entry points still reject January dates. No
+launcher, owner admission, market capture, seal or evaluation exists for this
+cohort yet. Next bind the Jan4/Jan8 owners and the independent seal/target
+digests. KIS's [public daily-price example](https://github.com/koreainvestment/open-trading-api/blob/main/examples_user/overseas_stock/overseas_stock_functions.py)
+does not establish 23/5 inclusion or in-window finality. Preserve a distinct
+predeclared source check against regular-session marks, not a retuned outcome
+test or substitute source. Keep the old dates and target custody intact.
 
 Prospective block critical dependency, Nov26: the Dec9 after-close capture
 can supply slot 2's target and slot 3's inference-only prefix, but neither

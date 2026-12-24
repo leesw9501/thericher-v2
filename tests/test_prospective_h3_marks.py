@@ -3,6 +3,7 @@ import json
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from fractions import Fraction
 
 import pytest
 
@@ -13,7 +14,11 @@ from thericher_v2.data.kis_paper_h3_daily_panel import (
 )
 from thericher_v2.execution.kis_paper_data_capture import CaptureResult
 from thericher_v2.research.prospective_h3_calendar import H3Interval
-from thericher_v2.research.prospective_h3_marks import project_prospective_h3_marks
+from thericher_v2.research.prospective_h3_marks import (
+    project_jan5_h3_marks,
+    project_prospective_h3_marks,
+)
+from thericher_v2.research.prospective_h3_replay import replay_jan5_h3_cohort
 
 WINDOWS = (
     ("2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"),
@@ -22,6 +27,7 @@ WINDOWS = (
     ("2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"),
     ("2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28"),
 )
+JAN5_SESSIONS = tuple(date(2027, 1, day) for day in (5, 6, 7, 8))
 
 
 def _panel(as_of):
@@ -133,3 +139,50 @@ def test_unused_values_are_not_needed_or_emitted(cohort):
     object.__delattr__(panel.rows[-4][0], "high")
     object.__delattr__(panel.rows[-5][0], "open")
     assert project_prospective_h3_marks(panel, interval) == expected
+
+
+def test_jan5_native_parser_to_marks_to_replay():
+    interval = H3Interval(JAN5_SESSIONS[0], JAN5_SESSIONS[-1])
+    panel = _panel(interval.expiry)
+    symbols = tuple(symbol for symbol, _ in NET25_H3_AXIS[:17])
+    with pytest.raises(ValueError, match="^h3_marks_interval_invalid$"):
+        project_prospective_h3_marks(panel, interval)
+
+    marks = project_jan5_h3_marks(panel)
+    assert marks.sessions == JAN5_SESSIONS
+    assert marks.symbols == symbols
+    assert marks.opens == tuple(
+        tuple(Decimal(f"{day}.{col:02}") for col in range(17)) for day in range(156, 160)
+    )
+    assert marks.closes == tuple(
+        tuple(Decimal(f"{day}.{col:02}") for col in range(17)) for day in range(256, 259)
+    )
+    result = replay_jan5_h3_cohort(
+        marks, forecast_symbols=symbols, blend_scores=(0.25,) + (-0.5,) * 16
+    )
+    assert result.interval == interval
+    assert result.status == "scored"
+    buy = Fraction(400, 13601)
+    assert result.model.entry_notional == result.matched_gross_ew.entry_notional == buy
+    assert result.model.exit_notional == buy * Fraction(159, 156)
+    assert result.model.fees == result.model.turnover / 400
+
+
+def test_jan5_projector_rejects_shifted_or_incomplete_targets():
+    with pytest.raises(ValueError, match="^h3_marks_as_of_mismatch$"):
+        project_jan5_h3_marks(_panel(date(2027, 1, 7)))
+
+    panel = _panel(JAN5_SESSIONS[-1])
+    with pytest.raises(ValueError, match="^h3_marks_axis_invalid$"):
+        project_jan5_h3_marks(replace(panel, plan=replace(panel.plan, axis=NET25_H3_AXIS[::-1])))
+
+    object.__delattr__(panel.rows[-1][16], "open")
+    with pytest.raises(ValueError, match="^h3_marks_required_value_invalid$"):
+        project_jan5_h3_marks(panel)
+
+    sessions = panel.plan.sessions
+    object.__setattr__(
+        panel.plan, "sessions", (panel.plan.capture_sessions[-61], *sessions[:-3], *sessions[-2:])
+    )
+    with pytest.raises(ValueError, match="^h3_marks_session_grid_invalid$"):
+        project_jan5_h3_marks(panel)

@@ -8,7 +8,11 @@ from fractions import Fraction
 from typing import Literal
 
 from thericher_v2.research.prospective_h3_calendar import H3Interval
-from thericher_v2.research.prospective_h3_marks import ProspectiveH3Marks
+from thericher_v2.research.prospective_h3_marks import (
+    _JAN5_INTERVAL,
+    _JAN5_SESSIONS,
+    ProspectiveH3Marks,
+)
 
 _SYMBOLS = tuple("AAPL AMD AMZN GOOGL META MSFT NVDA TSLA JPM JNJ XOM PG KO HD V DIS UNH".split())
 _SESSIONS = tuple(
@@ -81,6 +85,36 @@ def replay_prospective_h3_cohort(
         or interval != H3Interval(marks.sessions[0], marks.sessions[-1])
     ):
         raise ValueError("h3_replay_interval_invalid")
+    return _score_cohort(interval, marks, forecast_symbols, blend_scores)
+
+
+def replay_jan5_h3_cohort(
+    marks: ProspectiveH3Marks,
+    *,
+    forecast_symbols: tuple[str, ...],
+    blend_scores: tuple[float | Decimal, ...],
+) -> ProspectiveH3Replay:
+    """Score the fixed Jan 5-8 cohort after the caller admits both inputs.
+
+    The caller verifies seal timing, 50:50 composition, target provenance and
+    basis, and custody release. Invalid or incomplete marks never mean no signal.
+    """
+    if (
+        type(marks) is not ProspectiveH3Marks
+        or type(marks.sessions) is not tuple
+        or marks.sessions != _JAN5_SESSIONS
+        or any(type(day) is not date for day in marks.sessions)
+    ):
+        raise ValueError("h3_replay_interval_invalid")
+    return _score_cohort(_JAN5_INTERVAL, marks, forecast_symbols, blend_scores)
+
+
+def _score_cohort(
+    interval: H3Interval,
+    marks: ProspectiveH3Marks,
+    forecast_symbols: tuple[str, ...],
+    blend_scores: tuple[float | Decimal, ...],
+) -> ProspectiveH3Replay:
     if marks.symbols != _SYMBOLS or forecast_symbols != _SYMBOLS:
         raise ValueError("h3_replay_axis_invalid")
     if (
