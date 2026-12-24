@@ -20,6 +20,15 @@ can itself produce a drawdown from the final gross mark.
 All routes and an independent fresh terminal/owner chain must qualify;
 do not substitute dates or shrink the axis. No installation or result yet.
 
+A separate one-shot Oct26-29 seen DEV diagnostic used 17 native routes,
+two overlapping cohorts, labeled minute closes, same-gross EW and cash,
+and 25 bp/side. Net top-five/EW was +81.69/-17.07 bp then -45.35/-63.85 bp.
+Both excesses were positive; the second still lost and drew down more.
+Mean excess +58.63 bp; no independent performance claim, retuning or Paper
+promotion. Zero fits or forwards, 1.375 seconds worker wall, owner absent.
+`A/research/oct26-29-rth-m1-top5-nextsession-dev-v1/RESULT.json`,
+SHA256 `f7e0572fa8a78515544c37cb329bcd7d8f0b1eb0a0c3ffebbd0f1bbb482a2aff`.
+
 ### 2027-01-05 Fixed-Half Forward Precommit
 
 `h3-fixed-half-forward-20270105-v1` is a distinct one-cohort measurement,

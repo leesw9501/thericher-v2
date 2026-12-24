@@ -346,6 +346,13 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   SHA256 `967c732314e561e311330f55b7ebe2bc90044f9122819170a5996a004af68694`.
   This qualifies the real file-only probe shape, not the existing owner's
   live mount, daemon boot epoch or a lock held through capture effects.
+  A second actual metadata probe verified that a read-only bind of the
+  real v1 directory and the separate read-only bind of its lock file
+  resolved to the same Linux device/inode and timestamps. Removed probe
+  confirmed absent; no payload read, lock acquisition or provider call.
+  `A/data/head-calibration-shared-cache-lock-20261225-v1/ACTUAL-MOUNT-ALIAS.json`
+  SHA256 `154a5c3905c9081a0506f6eb43f3a75923f12604776806efcffa544ceb983499`.
+  Actual existing owner mount, exclusion and effect-time cutoff stay unbound.
   The capture-only native callable
   `A/data/head-capture-only-callable-20261225-v1/capture_only.py` SHA256
   `e0fd7db78694ba9dde9e4d496caed890ba3dc8eaa15aa7edac81b20410ed8f0a`
