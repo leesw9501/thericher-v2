@@ -44,6 +44,14 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   This is a build candidate, not an installed release. Still bind the exact
   quiet launcher/reader profile and confirm relevant owner closure and
   private format compatibility before any migration. Original task unchanged.
+  The matching credential-free host snapshot is now under that package's
+  `public-source`. The original frozen driver's source validation accepted
+  all 474 members and produced the exact 472-member worker source map.
+  `HOST-SOURCE-READBACK.json` SHA256
+  `0a117294497f9a3d7f01371274f7a38318249cd055221afec55324ba27b4c4ae`;
+  `source-inventory.json` file SHA256
+  `d16cfb3e479e40fbaa22c51f15911aadfef358b305dd17f7ccf784d376b3127b`.
+  The readback did not load the launcher, private settings or broker client.
   The unchanged next owned opportunity is Dec24 14:50 UTC (23:50 KST),
   within the [NYSE Dec24 early-close session](https://www.nyse.com/trade/hours-calendars).
   Use the existing `read_owned_dispatch.py` with that exact UTC lower bound
@@ -57,6 +65,23 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   `A/data/current20-oct16-d1-minute-consistency-20261017-v1/RESULTS.json`.
   The later same-anchor PG MODP1 capture revised 100 shared OHLC rows; see
   `A/data/current-kis-daily-adjustment-basis-20261102-v1/MEASURED-WITNESSES.json`.
+  The still-installed fixed20 owner and its pinned calendar resolve Dec24
+  to 210 regular labels and Dec28 to 390; this is planning, not capture.
+  Separate NAS100+SPY daily owner is source-blocked: its installed
+  `A/data/current-native-daily100-spy-context-runtime-preparation-20261029-v1/technical-r1/SOURCE.json`
+  SHA256 `61a9e50887aa88a47ee8de6cfd6ed3f4570143e2a53505f632914676347c4011`
+  still pins the pre-H3 `kis_market_data.py` and `kis_paper_data_capture.py`
+  at workspace paths. The two current SDK changes are opt-in `rsym` checks;
+  the NAS100+SPY owner leaves them off. For Dec24 and Dec28, all 101 query
+  documents and keys and the session/cursor contract matched the original
+  in a credential-free comparison. Do not patch the consumed source or
+  install from a hash refresh alone. Preserve the 06:40 KST trigger and
+  original request/cursor limits; reconcile actual prior owner and competing
+  collector state before migration. Pair QQQ/SPY is not a substitute.
+  Inert sister overlay `technical-r2/SOURCE-OVERLAY.json` alongside that
+  release, SHA256 `e6ffba0ee94625931e82c652211c606c4ab191a98bb397ba68d68b3aca000961`,
+  joins both replacements to the exact parent. All 75 effective pins
+  matched; altered parent and SDK pins refused. It is not a launch input.
 - Planning only: `A/data/h3-modp1-basis-calibration-20261229-v1/PREBIND.json`
   SHA256 `a04951f68ec6b28b9ee4940a13b2d6e2293be3a85c615aa8521fa68b0f527ac7`.
   It reuses the exact existing Dec29 21:50 UTC minute owner, and predeclares
