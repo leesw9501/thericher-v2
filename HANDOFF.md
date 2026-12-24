@@ -360,6 +360,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   direct-pythonw EnginePID fixture, not an inference from Ready or task name.
   Wire the actual direct callers and protected profiles into both actions
   before cutover; nothing was registered or started.
+  `paired-release-r1/RESULT.json` SHA256
+  `01ad8d3b20a28f5292e16057b97ffc88b42da30f743ae5f25d5e8a8351274e23`
+  checks both installed registrations through read-only COM and separately
+  tests the paired enrollment reader on a protected native fixture. The
+  actual old pair, either partial rebind, root drift and definition drift
+  all refuse. The separate installation record can be written only after
+  both intended registrations read back; neither Task action must contain
+  the record's own digest. This record never grants runtime process or
+  collector admission, and no production enrollment was written.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
