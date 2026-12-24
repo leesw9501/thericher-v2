@@ -4,11 +4,12 @@ Updated 2026-12-24.
 A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 
 The 00:29 KST installed intraday collector is unchanged and awaits its first
-scheduled runtime on the token-gate image. NAS100 `technical-r8` verifies
-an invented exact 06:40 admission; head capture and post-capture routes
-are staged with separate credential scopes. The common protected root is
-prepared; neither launcher is installed against it. Enroll and bind both
-existing actions as a pair. Keep the frozen H3 Job source unchanged.
+scheduled runtime on the token-gate image. NAS100 `technical-r9` binds an
+actual native child before resume in an invented attempt; `head-assembly-r2`
+joins capture, guarded callbacks and immutable invocation receipts in an
+inert full run. The common protected root is prepared; neither launcher is
+installed against it. Enroll and bind both existing actions as a pair.
+Keep the frozen H3 Job source unchanged.
 See HANDOFF.md for source pins and remaining runtime evidence.
 
 Comparable Nov6 MODP1 actual: 19/19 first pages in 41.08s, one token POST,

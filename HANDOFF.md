@@ -328,6 +328,22 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   source, live process/birth and session binding on invented inputs. The
   r8 rejects the installed r1 binding and unbound production CLI; no
   Scheduler reader or production worker handoff is enrolled.
+  Daily `technical-r9/SOURCE.json` SHA256
+  `d88a3ab2290d578e559bc8b3c7a8388e55e0457e01e6af0a3c99c7c1f2c44dad5`
+  extends the staged worker handoff: record the actual suspended Job child's
+  PID/birth against `RUN-CONFIG`, action, source and leased attempt before
+  resume. The bound native child reached the invented loader; another live
+  child with identical parent, args and config withheld before that loader.
+  All 95 pins verified, and the frozen H3 Job source remains unchanged.
+  `head-assembly-r2/RESULT.json` SHA256
+  `126d25eb2b852a6a1a829cbbf16652d0eb53533b91f02e1396a8ec577d70a1eb`
+  verifies the whole staged head script on Windows PowerShell. An unclosed
+  capture returned 22 with zero prospective callbacks; exact inert Compose
+  closed with zero and two mocked prospective callbacks. Both immutable
+  invocation terminal markers joined through the unchanged repository reader.
+  Explicit `uv --no-env-file` also covers invocation diagnostics. Use a
+  short external receipt root; deeply nested fixture roots did not write.
+  Neither this owner callback nor r9 is enrolled in a real action.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
