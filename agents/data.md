@@ -12,6 +12,15 @@ installed against it. Enroll and bind both existing actions as a pair.
 Keep the frozen H3 Job source unchanged.
 See HANDOFF.md for source pins and remaining runtime evidence.
 
+Dec24 15:29-15:35 UTC only: the read-only observer
+`A/data/intraday-head-live-overlay-observation-20261224-v1/observe.ps1`
+(SHA256 `3d2c2053feea9168df79f12433bfd615ff504f828e958f04b17555685d44a83d`)
+joins the validated started receipt's run ID to the unique live capture's
+image and mount roles. Native syntax and early-window refusal passed.
+It does not invoke a task or prove provider results, Scheduler origin or
+mount-source identity. Read the independently bound terminal and capture
+receipts after the existing run; a missed live observation stays unknown.
+
 Comparable Nov6 MODP1 actual: 19/19 first pages in 41.08s, one token POST,
 zero recoveries and owner release; 1,140 known rows. Host wall to receipt
 preparation was about 41.9s, not the overlapping host+child debit of 83.24s.
