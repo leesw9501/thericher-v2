@@ -344,6 +344,22 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   Explicit `uv --no-env-file` also covers invocation diagnostics. Use a
   short external receipt root; deeply nested fixture roots did not write.
   Neither this owner callback nor r9 is enrolled in a real action.
+  Daily `technical-r10/SOURCE.json` SHA256
+  `9e3e5011bf0ad91fb38a17b035e942cd2e96239808f83df2e40e9a59ebfef516`
+  adds the staged `protected_main` entry and a native pre-resume first-minute
+  cutoff. Invented admission passed; an exact suspended child held past
+  cutoff did not run, and late/unbound workers refused before config. All
+  96 pins verified; the deployed daily action is still r1.
+  Shared `paired-owner-readback-r1/RESULT.json` SHA256
+  `6e12ad17af96936ff36af1fdeeefcfecb626ba079cdc8e9c5b51e854fa1538a7`
+  pins the read-only Scheduler probe and joins exact definition/ACL and
+  EnginePID/instance readback to current process image, argv and birth. The
+  actual idle registrations refused a foreign PID; the positive self-join
+  used invented Scheduler facts and a real direct CPython process. An argv
+  alias was not accepted as the physical image. Reuse the retained native
+  direct-pythonw EnginePID fixture, not an inference from Ready or task name.
+  Wire the actual direct callers and protected profiles into both actions
+  before cutover; nothing was registered or started.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
