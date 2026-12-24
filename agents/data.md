@@ -9,7 +9,9 @@ token-gate image, but terminal recovery rejected both routes with
 300 seconds before the run. Do not replay or clear the shared gate. The
 next existing head slot is 02:28 KST. The separate capture-only calibration
 has a native Linux read-only lock wrapper (HANDOFF.md); it still needs the
-actual mount, host owner and cutoff binding and is not installed. Do not
+existing live mount, host owner and cutoff binding and is not installed.
+The actual Windows lock leaf was mapped in a separate metadata-only
+Docker probe, with no payload read or lock taken. Do not
 adjust the combined head's pacing as if it had no execution branch.
 NAS100 `technical-r9` binds an
 actual native child before resume in an invented attempt; `head-assembly-r2`

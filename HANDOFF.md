@@ -337,9 +337,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   only after binding the live, unchanged lock object and the same Linux
   backend. This is not Windows/Docker interoperability, original owner
   closure, or exclusion of any other collector, bank writer or observer.
-  The observed Windows candidate leaf is `intraday-head/v1/.backfill.lock`,
-  not the cache-root sibling. Its current path and the shared timing root
-  are ordinary; the actual live mount/lock identity remains to be bound.
+  A real metadata-only Docker probe at Dec24 16:19 UTC bound the ordinary
+  Windows `intraday-head/v1/.backfill.lock` leaf, not its containing cache,
+  to one native Linux read-only file mount on the pinned endpoint/image.
+  Host file identity and endpoint ID were stable across the probe; the
+  container was removed and read back absent. No lock or payload read.
+  `A/data/head-calibration-shared-cache-lock-20261225-v1/ACTUAL-MOUNT-METADATA.json`
+  SHA256 `967c732314e561e311330f55b7ebe2bc90044f9122819170a5996a004af68694`.
+  This qualifies the real file-only probe shape, not the existing owner's
+  live mount, daemon boot epoch or a lock held through capture effects.
   The capture-only native callable
   `A/data/head-capture-only-callable-20261225-v1/capture_only.py` SHA256
   `e0fd7db78694ba9dde9e4d496caed890ba3dc8eaa15aa7edac81b20410ed8f0a`
