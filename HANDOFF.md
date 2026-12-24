@@ -308,6 +308,12 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   The staged host adapter supplies only the market-data app pair after lock
   acquisition. Its verify mode read no private config. The final protected
   action/source join and exact relevant writer closure are still needed.
+  The `head-host-r1/ACTION-ARGS-ROUNDTRIP.json` native parser rehearsal,
+  SHA256 `43f148ea349ed0646b6c70ae12f796bc40dc186f06c47cd097583620a5f97082`,
+  changed only `Exec/Arguments` in memory for both exact definitions and
+  restored both originals byte-for-byte in canonical form. It rechecked the
+  registered XML and API7 ACLs unchanged. The inert fixture was never
+  registered; real successor arguments and activation are not qualified.
   `head-profile-scope-r1/RESULT.json` SHA256
   `781d8efce5d99f6d04b2320973822f7241ec2e67e815fdd14703a3f3f98eabae`
   separates the existing post-capture helpers: six network-disabled services
