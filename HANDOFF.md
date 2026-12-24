@@ -127,6 +127,20 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   `A/data/current-kis-daily-adjustment-basis-20261102-v1/MEASURED-WITNESSES.json`.
   The still-installed fixed20 owner and its pinned calendar resolve Dec24
   to 210 regular labels and Dec28 to 390; this is planning, not capture.
+  The exact Dec23 fixed20 runtime result has no terminal reference. Its
+  source can also report cold COMPLETE without publishing a new terminal,
+  so timestamps and matching coverage do not establish the run-to-data join.
+  Uninstalled `A/data/fixed20-terminal-ref-candidate-20261225-v1/consumer/consumer.py`
+  SHA256 `574b751867536fce6a124377010638bbad59d02f8715775bfe91e18ee3ced4e0`
+  returns exact terminal path, size and digest only from fresh publication
+  after terminal/state readback and a final lease check. The existing runtime
+  result writer carries the reference; cold results do not claim one.
+  Five invented tests passed (including interruption, drift and lease loss);
+  candidate `--run` is deliberately inert and installed source is unchanged.
+  A future qualified release still needs exact appointment, process/exit and
+  runtime-result binding before following the terminal to accepted pages.
+  This enables a future same-source measurement, not provider finality,
+  exact official opening prices or a substitute for the January MODP1 input.
   Separate NAS100+SPY daily owner is source-blocked: its installed
   `A/data/current-native-daily100-spy-context-runtime-preparation-20261029-v1/technical-r1/SOURCE.json`
   SHA256 `61a9e50887aa88a47ee8de6cfd6ed3f4570143e2a53505f632914676347c4011`
