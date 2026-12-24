@@ -440,6 +440,15 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   Before actual migration bind positive prior-owner closure and a named
   restore of the original actions after the finite pilot; one-day authority
   must not quietly leave recurring collectors inactive on expiry.
+  `paired-action-preparation-20261228-v1/restore-r1/RESULT.json` SHA256
+  `4fc56fd12291b729f5d1f075be937d56fb9eb6bf2e1fe5ee077732904a392bf0`
+  tests action-only restore sequencing on the exact baseline/pilot shapes.
+  An interrupted first write is unknown and is not retried. A later qualified
+  read after an exact mixed state restores only the remaining member. Wrong
+  ACL, near-due clock or missing closure refuse before writes. The two actual
+  original definitions passed native `TASK_VALIDATE_ONLY` and matched the
+  registry/ACL afterward. No native registration was changed; the actual
+  protected restore owner and fresh relevant-writer closure remain unbound.
   Neither production action joins this lease yet. Before adoption bind the
   protected shared root, exact actions, holder PID/birth, launched child and
   daemon CID/nonce. Keep the two existing cache and timing roots and no
