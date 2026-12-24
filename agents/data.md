@@ -14,9 +14,10 @@ See HANDOFF.md for source pins and remaining runtime evidence.
 
 Dec24 15:29-15:35 UTC only: the read-only observer
 `A/data/intraday-head-live-overlay-observation-20261224-v1/observe.ps1`
-(SHA256 `3d2c2053feea9168df79f12433bfd615ff504f828e958f04b17555685d44a83d`)
+(SHA256 `8f8bcdf528d3252037654e5d4095f9fb8a5eb898ed03010ede4ed2a5a09a3f7d`)
 joins the validated started receipt's run ID to the unique live capture's
-image and mount roles. Native syntax and early-window refusal passed.
+image and mount roles. Native syntax, early-window refusal and canonical
+`sha256:` format against the prior real receipt passed.
 It does not invoke a task or prove provider results, Scheduler origin or
 mount-source identity. Read the independently bound terminal and capture
 receipts after the existing run; a missed live observation stays unknown.
