@@ -380,8 +380,18 @@ This is working memory for the engine/Paper loop, not another evidence registry.
   serves an existing exact attach, checks the host policy before every
   ACK and sends no account packet. Invented OS pipes passed normal
   exchange and refused host loss and premature EOF. The exact owned
-  launcher, live caller/lease, guest wiring and independent daemon closure
-  are still required. No KIS, container or task was started by this check.
+  launcher, live caller/lease and independent daemon closure are still
+  required. No KIS, container or task was started by that pipe check.
+  Its Data-only guest counterpart
+  `A/data/head-capture-only-guest-channel-20261224-v1/guest_channel.py`
+  (SHA256 `462c1192dab3d8379e4de15aaadbdafd149a8446e53d767185f7e0333abf6707`)
+  matches the native receipt digest and withholds terminal on an invented
+  last-effect denial. The native Docker fixture also passed six ACKs,
+  exact fixture PID 1/CID, a held invented Linux lock and guest removal.
+  `A/data/head-capture-only-guest-channel-20261224-v1/NATIVE-ATTACH-RESULT.json`
+  SHA256 `6b8117316010a7067edc31bcb47936e47a72b1e0864fbee81eea3150024a7661`.
+  Network disabled, no market or custody mounts. The fixture does not
+  qualify the actual legacy route, production Job or capture admission.
   The capture-only native callable
   `A/data/head-capture-only-callable-20261225-v1/capture_only.py` SHA256
   `e0fd7db78694ba9dde9e4d496caed890ba3dc8eaa15aa7edac81b20410ed8f0a`
