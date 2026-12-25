@@ -13,8 +13,9 @@ Dec24 ready/owned/due:
   replay, replacement exit or reservation release. Dec24 nightly returned
   12 pending visits with no new order mutation starts. Its diagnostic-only
   successor still needs exact owner closure, not another restart fixture.
-- Data: the installed head owns 17:28 UTC. Use the pinned observation only
-  in that slot; no polling or replay. The isolated Data attach passed, so
+- Data: the Dec24 17:28 UTC head returned with both routes rejecting
+  `token_request_not_due` in the exact capture chain (HANDOFF). That slot
+  and its live observer window are consumed; no replay. The isolated Data attach passed, so
   do not repeat it or wrap unbound callbacks. New capture needs the actual
   legacy lock/daemon route and held exclusion through effects, plus exact CID
   closure. The installed fixed20 recurrence projects onto all three

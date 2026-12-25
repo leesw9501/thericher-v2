@@ -6,6 +6,35 @@ A=D:/thericher-v2/model-artifacts; M=D:/market_data.
 History/contracts/debits: Git8b1db436/99af01f4 and immutable external APIs.
 This is working memory for the engine/Paper loop, not another evidence registry.
 
+## Dec25 02:28 KST Intraday Readback
+
+- Exact `intraday-head-20261224T1728013475454Z` started at
+  17:28:01.347545 UTC and ended at 17:28:14.039859 UTC, nonzero.
+  The immutable invocation reader recomputed the bound start SHA256
+  `182ed0b60ed704180677ad4f20b2649b65e51b63b88234b992809e6b7e3266ac`;
+  terminal SHA256 `3012d9c16bc9de3e322e02f0194490961cd8021437f4998cd74f5aa8b394125d`.
+  The exact same-run schedule receipt (SHA256
+  `a75faa6511b847ee4ce31e47959d8da91e1d8f6e2fed411dafc4eb66608af109`)
+  and its capture binding (SHA256
+  `8d1c3f6ac450be5a1ed36465efc31a62eef4566f1cf85aa2224431aff2c06f46`)
+  confirmed both QQQ and SPY rejected as `token_request_not_due`. No
+  new bars, provider finality or decision-time availability established
+  by this run. No replay or token reset.
+- The scoped quiet-launch receipt `ccd280845cd34b20b4c27b38ec4d17a0.json`
+  reported `worker_returned` at 17:28:14.457150 UTC (SHA256
+  `563a58b11b811956b2e426ad7455fe38bf2620e74e741123ffb9191a00515eb4`).
+  The separately validated 17:27:09.210225 UTC snapshot receipt was
+  read-only and no-submit (SHA256
+  `e1effd46b9ee22eb00e1073c12e92f7f446278156747fabc5342f0849711c7de`).
+  This is timing corroboration, not exact token-writer identification.
+  The live route was not observed; do not invoke the expired observer.
+- The separate fixed20 result at `20261224T215001.944288Z/result.json`
+  in the existing postclose runtime reported `COMPLETE` and 40 accepted
+  queries (SHA256 `30f299e0bf1a90c4e11c2ae9924480b35d16b3059453353072bf34fbf90f42c1`).
+  It has no terminal reference and does not qualify the future replay.
+  The exact previously unclassified H20 actor was still present on
+  Dec25 readback; no custody read, sell preparation or budget change.
+
 ## Dec24 Existing Paper And Data Readback
 
 - The Dec24 14:50 UTC nightly Paper opportunity has returned. The existing
